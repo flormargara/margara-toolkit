@@ -33,7 +33,7 @@ Aplica lo general de `ml-foundations/knowledge/01-universo-particiones.md` (targ
 Para cada canal, con `fecha_evento` y `fecha_etiqueta` de los positivos ya conocidos, medir qué porcentaje del fraude finalmente conocido se sabía a los d días del evento. `checks/label_maturity.py` la calcula por canal y por cohorte.
 
 - El **horizonte** del target es el día en que la curva llega a la madurez acordada (por ejemplo, 95%). Ese número es el `--horizon-days` de `check_universe.py`.
-- Los plazos legales y de las redes ponen un techo a la demora, pero no la reemplazan: en tarjetas, los contracargos por fraude de Visa tienen 120 días y Mastercard bajó algunos códigos a 90; en Argentina, la Ley 25.065 da 30 días desde el resumen para impugnar, y la Com. "A" 7996 da 60 días para desconocer una transferencia pull. Que un plazo sea de 60 días no dice que la mayoría de los reclamos llegue antes.
+- Los plazos legales y de las redes ponen un techo a la demora, pero no la reemplazan: en tarjetas, los contracargos por fraude de Visa tienen 120 días y Mastercard bajó algunos códigos a 90; en Argentina, la Ley 25.065 da 30 días desde que se recibe el resumen para impugnarlo, y la Com. "A" 7996 da 60 días para desconocer una transferencia pull. Que un plazo sea de 60 días no dice que la mayoría de los reclamos llegue antes. Los plazos de cada país están en `08-regulacion-y-equidad.md`.
 - La curva se mide sobre cohortes viejas, que ya tuvieron tiempo de madurar. Medirla sobre cohortes recientes la sesga hacia demoras cortas.
 - Una curva que cambia mucho entre cohortes indica un cambio de proceso (otro equipo de investigación, otra red, otra regla de carga) y hay que entenderlo antes de fijar el horizonte.
 - Con `--train-until` (último día de eventos del train) y `--extracted` (fecha de extracción de las etiquetas), `label_maturity.py` además verifica que ninguna cohorte mensual del train quede por debajo de la madurez mínima. Falla también si hay etiquetas con fecha anterior al evento, que indican un error de carga.
@@ -65,6 +65,7 @@ Criterio de trabajo de este dominio, que hay que acordar con el dueño del model
 
 ## Errores típicos
 
+- Tomar el reintegro al cliente como confirmación de fraude. Varias normas obligan a devolver la plata en días, antes de investigar (`08-regulacion-y-equidad.md`).
 - Tomar como etiqueta un flag "es fraude" de la foto actual, sin la fecha en que se marcó.
 - Usar las alertas del sistema vigente como positivos: el modelo aprende a imitar las reglas.
 - Fijar el horizonte por el plazo legal en lugar de medir la curva.

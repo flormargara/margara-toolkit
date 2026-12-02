@@ -199,7 +199,19 @@ Respuesta a incidentes (enlace, quién decide, última prueba del respaldo):
 
 Regla de promoción (margen mínimo para reemplazar al vigente):
 
-## 10. Historial de cambios
+## 10. Regulación
+
+| Norma | Fecha de lectura | Texto oficial (sí / no) | Qué cambia en el modelo | Validó |
+|---|---|---|---|---|
+| | | | | |
+
+Variables sensibles excluidas y proxies revisados:
+
+Explicación y revisión humana de un bloqueo:
+
+Retención del registro de decisiones:
+
+## 11. Historial de cambios
 
 | Versión | Fecha | Cambio | Motivo | Aprobado por |
 |---|---|---|---|---|

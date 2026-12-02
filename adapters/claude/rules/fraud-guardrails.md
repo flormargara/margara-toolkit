@@ -14,4 +14,7 @@ Reglas específicas de fraude. Se usan junto con `ml-guardrails.md`, que tiene l
 - La exploración de lo bloqueado es al azar, con topes aprobados y la propensión registrada para todo evento (`check_exploration.py`).
 - El fraude de las últimas semanas no maduró: comparar cohortes a igual edad y no leer su baja como mejora.
 - Monitorear la tasa de alertas y la cola del score, no solo el PSI. Con cada modelo nuevo se vuelve a elegir el umbral.
+- Un reintegro al cliente no confirma un fraude, y un score externo nunca decide solo.
+- El FPR por grupo se mide con el mismo umbral para todos. Las variables sensibles solo se usan para auditar.
+- Al citar una norma, decir cuándo se leyó y si fue el texto oficial. La interpretación la valida legales.
 - Los umbrales y la acción de cada banda los decide el dueño del riesgo de fraude.

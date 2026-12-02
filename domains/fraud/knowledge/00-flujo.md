@@ -17,7 +17,7 @@ No avanzar a la etapa siguiente sin cerrar el punto de control de la actual.
 | 6 | Modelo y métricas | Baseline de las reglas vigentes; recall y monto detectado en el punto de operación, no solo AUC-ROC; `fraud_metrics.py` en verde | `ml-foundations/knowledge/04-modelado.md` | `05-metricas-y-umbrales.md` |
 | 7 | Reglas y sesgo de selección | Cómo se tratan lo bloqueado y lo no revisado; exploración con propensión registrada (`check_exploration.py`) o decisión escrita de no explorar | `ml-foundations/knowledge/05-poblacion-y-sesgo.md` | `06-reglas-y-sesgo.md` |
 | 8 | Deploy y monitoreo | Umbrales por capacidad y costo; registro de toda decisión; monitoreo en tres velocidades; respuesta a incidentes escrita | `ml-foundations/knowledge/06-monitoreo.md` | `07-deriva-y-monitoreo.md` |
-| 9 | Regulación y equidad | Normas aplicables revisadas con su fecha; paridad de FPR | — | Regulación y equidad (pendiente) |
+| 9 | Regulación y equidad | Normas aplicables revisadas con su fecha y validadas por legales; paridad de FPR | — | `08-regulacion-y-equidad.md` |
 | 10 | Documentación | Ficha del modelo y checklist completos | `ml-foundations/knowledge/09-documentacion.md` | `templates/model-card.md`, `templates/checklist-validacion.md` |
 
 ## Tipos de fraude

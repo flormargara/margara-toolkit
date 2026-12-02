@@ -2,6 +2,18 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-02 — Regulación y equidad en fraude
+
+**Decisión:** sumar `08-regulacion-y-equidad.md` a `fraud`, con Argentina, Brasil, México y Colombia, y la paridad de FPR.
+
+**Cada norma dice cómo se leyó:** texto oficial, transcripción, lectura parcial o fuente secundaria, con fecha. Una norma conocida por un resumen puede estar mal contada: el plan atribuía a la Com. "A" 8298 la creación de la Central de Prevención de Fraude, y el texto oficial crea el registro de cuentas por CUIL/CUIT.
+
+**Consecuencias y no resúmenes:** lo que importa para el modelo es qué cambia en etiquetas, features, costos y registro. Por ejemplo, un reintegro obligatorio en días no confirma un fraude.
+
+**Vencimiento:** las normas se releen a los seis meses o cuando cambian. El archivo no reemplaza a legales.
+
+**Afuera:** las instrucciones de la Superintendencia Financiera de Colombia sobre monitoreo y las reglas de Bre-B, porque no se encontró su texto vigente. Tampoco Chile ni el reintegro obligatorio del Reino Unido.
+
 ## 2026-12-02 — Deriva y monitoreo en fraude
 
 **Decisión:** sumar `07-deriva-y-monitoreo.md` a `fraud`, organizado por cuándo se conoce cada señal (horas, días, etiquetas maduras), con respuesta a desvíos, reentrenamiento e incidentes.

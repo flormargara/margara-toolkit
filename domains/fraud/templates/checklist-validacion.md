@@ -70,11 +70,18 @@ Marcar cada punto. Si un punto no aplica o no se cumple, dejarlo sin marcar y es
 - [ ] Métrica principal en el punto de operación (recall o monto detectado con tasa de alertas o FPR fijos), no AUC-ROC
 - [ ] Umbral elegido en otro conjunto; `fraud_metrics.py` en verde (capacidad de revisión, FPR máximo)
 - [ ] Recall y monto detectado reportados juntos, con FP por fraude y cantidad de fraudes
-- [ ] FPR por grupo y segmento; diferencias grandes explicadas
+- [ ] FPR y recall por grupo, segmento y acción, con el mismo umbral e intervalos; decisión escrita sobre las diferencias
 - [ ] Dicho para qué población valen las métricas (qué parte bloqueada no cubren)
 - [ ] Métricas por período y por segmento
 - [ ] Calibración verificada (si la predicción se usa como número)
 - [ ] PSI de la predicción desarrollo vs. validación
+
+## Regulación
+- [ ] Normas aplicables listadas con fecha de lectura y validadas por legales o cumplimiento
+- [ ] Scores y listas externas: finalidad permitida, evidencia de uso y ninguna decisión tomada solo con ellos
+- [ ] Variables sensibles fuera del modelo; proxies revisados
+- [ ] Razones de cada bloqueo guardadas, explicación para el cliente y revisión humana con plazo
+- [ ] Retención del registro de decisiones definida
 
 ## Producción
 - [ ] Todas las variables existen en producción con la misma definición

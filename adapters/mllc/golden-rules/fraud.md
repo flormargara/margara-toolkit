@@ -117,7 +117,7 @@ Correr `python3 fraud_metrics.py <validacion.csv> --reference <test.csv> --alert
 - mecanismo: atestacion
 - estado: active
 
-Presentar el FPR (clientes buenos alertados o bloqueados) por grupo y segmento, en el punto de operación, con la cantidad de casos de cada uno. Explicar las diferencias grandes antes de desplegar. Si no hay datos para medir un grupo, decirlo.
+Presentar el FPR (clientes buenos alertados o bloqueados) por grupo y segmento, en el punto de operación, con la cantidad de casos de cada uno. Explicar las diferencias grandes antes de desplegar. Si no hay datos para medir un grupo, decirlo. Ver `domains/fraud/knowledge/08-regulacion-y-equidad.md`, "Equidad".
 
 ## fr-umbral-por-capacidad-y-costo (v1)
 
