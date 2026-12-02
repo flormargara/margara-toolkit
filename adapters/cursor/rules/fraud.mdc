@@ -1,0 +1,38 @@
+---
+description: Metodología específica para modelos de fraude (originación, transaccional, toma de cuenta, first-party, mulas): fuentes y madurez de las etiquetas, particiones con hueco de madurez, leakage propio, métricas en el punto de operación, umbrales por capacidad y costo, comparación con las reglas vigentes. Se usa junto con ml-foundations.mdc.
+globs: ["**/*.py", "**/*.ipynb", "**/*.sql"]
+alwaysApply: false
+---
+
+# Modelos de fraude
+
+Aplican todas las reglas de `ml-foundations.mdc`. Además:
+
+## Reglas de fraude
+
+- El horizonte del target sale de la curva de llegada de etiquetas, por canal.
+- Entre particiones hay un hueco igual al horizonte. Un evento inmaduro no es legítimo.
+- Una alerta sin confirmar no es un positivo; un evento bloqueado sin resultado queda sin target.
+- Ninguna variable posterior al evento: contracargos, reclamos, estado actual de la cuenta, resultado de la revisión ni bloqueos posteriores.
+- Las features que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento. Las ventanas de velocidad son estrictamente anteriores.
+- Scores y listas externas en la versión vigente al momento del evento.
+- La métrica que decide es el recall o el monto detectado con una tasa de alertas o un FPR fijos, nunca solo el AUC-ROC.
+- El umbral se elige en un conjunto y se mide en otro.
+- Siempre se compara contra las reglas vigentes, con la misma tasa de alertas.
+- Se registran score, versión, reglas y acción de toda decisión, también las bloqueadas.
+- Los umbrales los decide el dueño del riesgo de fraude.
+
+## Chequeos
+
+En `~/projects/margara-toolkit/domains/fraud/checks/`:
+- Madurez de etiquetas: `python3 label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`
+- Punto de operación: `python3 fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`
+
+## Leakage
+
+Lista de patrones de fraude: `~/projects/margara-toolkit/domains/fraud/checks/forbidden_columns.example.txt`. Combinarla con la genérica en el `forbidden_columns.txt` del proyecto.
+
+## Referencias
+
+- Fraude: `~/projects/margara-toolkit/domains/fraud/knowledge/` (00-flujo.md es el índice y apunta a la parte general de cada etapa).
+- Plantillas: `~/projects/margara-toolkit/domains/fraud/templates/`.

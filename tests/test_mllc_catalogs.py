@@ -34,6 +34,14 @@ class CatalogsTest(CheckTest):
         self.assertTrue(any(i.startswith("cr-") for i in ids))
         self.assertTrue(any(i.startswith("co-") for i in ids))
 
+    def test_fraude_se_compone_solo_con_ml_foundations(self):
+        r = run(COMPOSE, "ml-foundations", "fraud", "--out", "-")
+        self.assertPasses(r)
+        ids = re.findall(r"^## (\S+) \(v\d+\)", r.stdout, re.M)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual({i.split("-")[0] for i in ids}, {"ml", "fr"})
+        self.assertIn("/fraud/checks/label_maturity.py", r.stdout)
+
     def test_al_componer_los_chequeos_quedan_con_ruta_completa(self):
         r = run(COMPOSE, "ml-foundations", "credit-scoring", "collections", "--out", "-")
         self.assertPasses(r)

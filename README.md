@@ -53,12 +53,17 @@ docs/           decisiones y su porqué
 | collections | `checks/check_training_population.py` | Entrenamiento y evaluación solo con control desde el inicio del modelo; autocura solo sin gestión | Antes de entrenar o reentrenar |
 | collections | `checks/check_control_group.py` | Control persistente, proporción por rating y tamaño suficiente para reentrenar | Al diseñar el piloto y en cada reentrenamiento |
 | collections | `templates/problem-framing.md` | Problem framing para acordar con cobranzas | Al empezar un modelo de cobranzas |
+| fraud | `knowledge/` | Lo específico de modelos de fraude: tipos de fraude y problem framing, fuentes y madurez de las etiquetas, particiones con hueco de madurez, leakage propio, métricas en el punto de operación, umbrales y costo. Faltan features, sesgo por reglas, deriva y regulación | Al construir o revisar un modelo de fraude |
+| fraud | `checks/forbidden_columns.example.txt` | Patrones de leakage de fraude | Al armar el `forbidden_columns.txt` de un proyecto de fraude |
+| fraud | `checks/label_maturity.py` | Curva de llegada de etiquetas por canal, horizonte sugerido y madurez de las cohortes del train | Antes de fijar el horizonte y de entrenar |
+| fraud | `checks/fraud_metrics.py` | Recall, monto detectado, FP por fraude, FPR, precisión top-k y costo por período, con un umbral fijado en otro conjunto; verifica la capacidad de revisión y el FPR máximo | Al evaluar un modelo, comparar con las reglas vigentes y elegir el umbral |
+| fraud | `templates/problem-framing.md` | Problem framing para acordar con prevención de fraude | Al empezar un modelo de fraude |
 | shared | `knowledge/agent-workflow.md` | Memoria del proyecto en archivos, criterios de cierre, revisión en dos niveles, diagnóstico con cadena de evidencia, cómo escribir skills, `AGENTS.md` para librerías, seguridad y revisión adversarial de skills |
 | toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento | En cualquier proyecto con agentes |
 
-Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
+Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. `fraud` se apoya solo en `ml-foundations`. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
 
-Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml` y `collections-ml`. Todas apuntan con enlaces simbólicos al contenido de `domains/` y `shared/`, así cada archivo existe una sola vez.
+Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml`, `collections-ml` y `fraud-ml`. Todas apuntan con enlaces simbólicos al contenido de `domains/` y `shared/`, así cada archivo existe una sola vez.
 
 ## Instalación
 
@@ -70,7 +75,7 @@ Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml` y `coll
 - Desde ahí, enlaza cada skill en la carpeta de cada herramienta que lo necesita (hoy `~/.claude/skills/`). Agregar otra herramienta es agregar una línea en `TOOL_DIRS`.
 - Nunca pisa carpetas reales. `./scripts/install.sh --uninstall` quita solo los enlaces que apuntan a este repo.
 
-Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/claude/settings.example.json` al `settings.json` del proyecto donde se quieran.
+Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/claude/settings.example.json` (o `settings.fraud.example.json`, en fraude) al `settings.json` del proyecto donde se quieran.
 
 ## Tests
 
@@ -82,8 +87,8 @@ Cada chequeo tiene al menos un caso que pasa y uno que falla, con datos sintéti
 
 ## Uso en un proyecto
 
-- **Claude Code:** las skills quedan disponibles en todos los proyectos tras instalarlas. Las reglas de `adapters/claude/rules/` se copian a `.claude/rules/` del proyecto: `ml-guardrails.md` en cualquier proyecto de ML, y además `credit-scoring-guardrails.md` en uno de crédito.
-- **Cursor:** copiar a `.cursor/rules/` del proyecto `ml-foundations.mdc` y, si es de crédito, también `credit-scoring.mdc`.
+- **Claude Code:** las skills quedan disponibles en todos los proyectos tras instalarlas. Las reglas de `adapters/claude/rules/` se copian a `.claude/rules/` del proyecto: `ml-guardrails.md` en cualquier proyecto de ML, y además `credit-scoring-guardrails.md` en uno de crédito o `fraud-guardrails.md` en uno de fraude.
+- **Cursor:** copiar a `.cursor/rules/` del proyecto `ml-foundations.mdc` y, si es de crédito, también `credit-scoring.mdc`; si es de fraude, `fraud.mdc`.
 - **Otras herramientas:** apuntar a `adapters/AGENTS.md` o copiarlo como `AGENTS.md` del proyecto.
 - **ai-mllc:** generar el catálogo de golden rules con `python3 adapters/mllc/compose.py ml-foundations --out <carpeta de configuración>/mllc-golden-rules.md` (ver `adapters/mllc/README.md`).
 

@@ -54,3 +54,15 @@ Además de ML y crédito, seguir `domains/collections/knowledge/`:
 - Gestiones, contactos y promesas del episodio actual de mora son leakage.
 - Discriminación (sobre control) e impacto (tratamiento vs. control) se reportan por separado.
 - Empezar por `domains/collections/templates/problem-framing.md`.
+
+## Fraude
+
+Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowledge/00-flujo.md`, que indica para cada etapa el archivo general y el de fraude:
+
+- El horizonte sale de la curva de llegada de etiquetas: `domains/fraud/checks/label_maturity.py` en verde. Entre particiones hay un hueco igual al horizonte.
+- Una alerta sin confirmar no es un positivo; un evento bloqueado sin resultado queda sin target.
+- Las features que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento.
+- La métrica que decide se mide en el punto de operación con `domains/fraud/checks/fraud_metrics.py`, contra las reglas vigentes y con la misma tasa de alertas. Nunca solo AUC-ROC.
+- Se registra toda decisión, también las bloqueadas; los umbrales los decide el dueño del riesgo de fraude.
+- Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
+- Empezar por `domains/fraud/templates/problem-framing.md`.
