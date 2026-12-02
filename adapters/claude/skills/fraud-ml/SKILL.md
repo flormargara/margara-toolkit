@@ -1,6 +1,6 @@
 ---
 name: fraud-ml
-description: Metodología para modelos de detección y prevención de fraude (originación e identidad sintética, transaccional en tarjetas y transferencias, toma de cuenta o ATO, first-party y bust-out, cuentas mula). Usar al definir el problem framing de un modelo de fraude, las fuentes y la madurez de las etiquetas (contracargos, desconocimientos, reclamos), las particiones con hueco de madurez, el leakage propio de fraude, las features de velocidad, dispositivo, destino y grafo calculadas al momento del evento, las métricas en el punto de operación (recall, monto detectado, falsos positivos por fraude, tasa de alertas), los umbrales por capacidad de revisión y costo, la comparación con las reglas vigentes, el tratamiento de lo bloqueado, la exploración con propensión, el registro de decisiones, la deriva adversarial, el monitoreo o el reentrenamiento. Incluye las prácticas generales de ML.
+description: Metodología para modelos de detección y prevención de fraude (originación e identidad sintética, transaccional en tarjetas y transferencias, toma de cuenta o ATO, first-party y bust-out, cuentas mula). Usar al definir el problem framing de un modelo de fraude, las fuentes y la madurez de las etiquetas (contracargos, desconocimientos, reclamos), las particiones con hueco de madurez, el leakage propio de fraude, las features de velocidad, dispositivo, destino y grafo calculadas al momento del evento, las métricas en el punto de operación (recall, monto detectado, falsos positivos por fraude, tasa de alertas), los umbrales por capacidad de revisión y costo, la comparación con las reglas vigentes, el tratamiento de lo bloqueado, la exploración con propensión, el registro de decisiones, la deriva adversarial, el monitoreo, el reentrenamiento, la regulación de fraude (Argentina, Brasil, México, Colombia) o la paridad de FPR. Incluye las prácticas generales de ML.
 ---
 
 # Modelos de fraude
@@ -21,8 +21,9 @@ Seguir `references/00-flujo.md`, que indica para cada etapa el archivo general y
 | Modelado, métricas, umbrales y costo | `ml-foundations/knowledge/04-modelado.md`, `references/05-metricas-y-umbrales.md` |
 | Reglas vigentes, lo bloqueado, exploración | `ml-foundations/knowledge/05-poblacion-y-sesgo.md`, `references/06-reglas-y-sesgo.md` |
 | Deriva, monitoreo, reentrenamiento, incidentes y promoción | `ml-foundations/knowledge/06-monitoreo.md`, `references/07-deriva-y-monitoreo.md` |
+| Normas por país, equidad, explicación de bloqueos | `references/08-regulacion-y-equidad.md` |
 
-Lo específico de fraude sobre regulación y equidad todavía no está escrito: al llegar a esa etapa, decirlo y revisar las normas aplicables con legales.
+Las normas tienen fecha de revisión y nivel de lectura: decirlos al citarlas, y no presentar una interpretación como definitiva sin legales.
 
 Empezar completando `templates/problem-framing.md` con prevención de fraude. Al cerrar, `templates/model-card.md` y `templates/checklist-validacion.md`.
 

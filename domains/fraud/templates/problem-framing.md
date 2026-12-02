@@ -65,7 +65,10 @@ Completar y aprobar con prevención de fraude antes de construir el universo. Ve
 - Frecuencia de reentrenamiento:
 
 ## Regulación
-- Normas aplicables y fecha de revisión:
+- Normas aplicables (país, canal, tipo de entidad), fecha de lectura y quién las validó:
+- Normas sin verificar o conocidas solo por un resumen:
+- Plazo del cliente para reclamar y plazo de reintegro, por canal:
+- Revisión humana de un bloqueo (quién, en cuánto tiempo):
 - Uso de scores o listas externas (por ejemplo, el score de la Com. "A" 8473 del BCRA) y cómo se registra:
 
 ## Aprobación

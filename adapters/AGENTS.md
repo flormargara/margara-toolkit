@@ -66,5 +66,6 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 - Se registra toda decisión, también las bloqueadas; los umbrales los decide el dueño del riesgo de fraude.
 - Si se deja pasar una parte de lo bloqueado para medirlo, es al azar, con topes aprobados y la propensión registrada: `domains/fraud/checks/check_exploration.py`.
 - Monitoreo en tres velocidades (horas, días, etiquetas maduras), con cohortes comparadas a igual edad: `domains/fraud/knowledge/07-deriva-y-monitoreo.md`.
+- Normas por país, con fecha de revisión, y paridad de FPR: `domains/fraud/knowledge/08-regulacion-y-equidad.md`. La interpretación la valida legales.
 - Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
 - Empezar por `domains/fraud/templates/problem-framing.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.

@@ -97,7 +97,7 @@ La tasa es la de la spec y se fija antes de comparar. Con estas métricas hacen 
 - Por semana o mes: alertas por día y pico, recall, monto detectado, FP por fraude y FPR.
 - Intervalo del recall y cantidad de fraudes.
 - Las reglas vigentes, el modelo y la combinación, en el mismo punto de operación.
-- Métricas por canal y segmento. La paridad de FPR entre grupos se revisa aparte.
+- Métricas por canal y segmento. La paridad de FPR entre grupos se revisa con `08-regulacion-y-equidad.md`.
 - Cantidad de filas sin target y cómo se trataron.
 
 ## Errores típicos
