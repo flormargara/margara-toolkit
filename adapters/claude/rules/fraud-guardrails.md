@@ -6,9 +6,10 @@ Reglas específicas de fraude. Se usan junto con `ml-guardrails.md`, que tiene l
 - Entre particiones hay un hueco igual al horizonte. Un evento inmaduro no es legítimo.
 - No usar como positivo una alerta sin confirmar, ni como legítimo un evento bloqueado sin resultado.
 - No usar variables posteriores al evento: contracargos, reclamos, estado actual de la cuenta, resultado de la revisión ni bloqueos posteriores.
-- Las features de riesgo que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento. Las ventanas de velocidad no incluyen el evento actual.
+- Las features de riesgo que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento. Las ventanas de velocidad no incluyen el evento actual. `check_point_in_time.py` en verde antes de entrenar.
 - Los scores y listas externas se usan en la versión vigente al momento del evento.
 - La métrica que decide es el recall o el monto detectado con una tasa de alertas o un FPR fijos (`fraud_metrics.py`). Un AUC-ROC alto es habitual en fraude transaccional: no alcanza para aceptar el modelo ni, por sí solo, indica leakage.
 - El umbral no se elige en la validación final.
 - Siempre se compara contra las reglas vigentes, con la misma tasa de alertas.
+- La exploración de lo bloqueado es al azar, con topes aprobados y la propensión registrada para todo evento (`check_exploration.py`).
 - Los umbrales y la acción de cada banda los decide el dueño del riesgo de fraude.

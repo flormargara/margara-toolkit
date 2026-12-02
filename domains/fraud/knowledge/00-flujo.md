@@ -13,12 +13,12 @@ No avanzar a la etapa siguiente sin cerrar el punto de control de la actual.
 | 2 | Target y etiquetas | Fuentes de etiqueta, unidad y propagación; `label_maturity.py` en verde y horizonte justificado con la curva | — | `01-target-y-etiquetas.md` |
 | 3 | Universo y particiones | Hueco de madurez entre train y test, partición por entidad y por campaña; `check_universe.py` en verde | `ml-foundations/knowledge/01-universo-particiones.md` | `02-particiones-y-validacion.md` |
 | 4 | Leakage | Variables con fecha de disponibilidad; features de riesgo con demora; `check_leakage.py` en verde con la lista de fraude | `ml-foundations/knowledge/02-leakage.md` | `03-leakage.md` |
-| 5 | Features | Velocidad, novedad, dispositivo y grafo calculados point-in-time, con paridad entre producción y entrenamiento | `ml-foundations/knowledge/03-features.md` | Features de fraude (pendiente) |
+| 5 | Features | Velocidad, novedad, dispositivo y grafo calculados point-in-time, con paridad entre producción y entrenamiento; `check_point_in_time.py` en verde | `ml-foundations/knowledge/03-features.md` | `04-features.md` |
 | 6 | Modelo y métricas | Baseline de las reglas vigentes; recall y monto detectado en el punto de operación, no solo AUC-ROC; `fraud_metrics.py` en verde | `ml-foundations/knowledge/04-modelado.md` | `05-metricas-y-umbrales.md` |
-| 7 | Reglas y sesgo de selección | Cómo se tratan lo bloqueado y lo no revisado; exploración con propensión registrada | `ml-foundations/knowledge/05-poblacion-y-sesgo.md` | Reglas y sesgo de selección (pendiente) |
+| 7 | Reglas y sesgo de selección | Cómo se tratan lo bloqueado y lo no revisado; exploración con propensión registrada (`check_exploration.py`) o decisión escrita de no explorar | `ml-foundations/knowledge/05-poblacion-y-sesgo.md` | `06-reglas-y-sesgo.md` |
 | 8 | Deploy y monitoreo | Umbrales por capacidad y costo; registro de toda decisión; monitoreo en tres velocidades | `ml-foundations/knowledge/06-monitoreo.md` | Deriva y monitoreo (pendiente) |
 | 9 | Regulación y equidad | Normas aplicables revisadas con su fecha; paridad de FPR | — | Regulación y equidad (pendiente) |
-| 10 | Documentación | Ficha del modelo y checklist completos | `ml-foundations/knowledge/09-documentacion.md` | `templates/` |
+| 10 | Documentación | Ficha del modelo y checklist completos | `ml-foundations/knowledge/09-documentacion.md` | `templates/model-card.md`, `templates/checklist-validacion.md` |
 
 ## Tipos de fraude
 

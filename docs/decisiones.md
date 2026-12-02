@@ -2,6 +2,22 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-02 — Features y sesgo por reglas en fraude
+
+**Decisión:** sumar a `fraud` los archivos `04-features.md` y `06-reglas-y-sesgo.md`, los chequeos `check_point_in_time.py` y `check_exploration.py`, y la ficha y el checklist propios. Las dos reglas que esperaban su chequeo pasan a `active`.
+
+**`check_point_in_time.py` recalcula en lugar de revisar el código:** las features se declaran en una spec corta y se reconstruyen desde el log. Cuando hay diferencias, prueba los errores conocidos y nombra el que las explica. La tolerancia solo vale para diferencias sin explicación: las etiquetas que todavía no se conocían cambian pocas filas, y un margen de 1% las taparía. Avisa cuando ninguna fila distingue el cálculo correcto del incorrecto, porque ahí el verde no prueba nada.
+
+**El evento actual queda fuera de la ventana también en features de volumen:** su monto se conoce al decidir, así que no es leakage del target. Se excluye para tener una sola definición y evitar diferencias entre producción y entrenamiento.
+
+**`check_exploration.py` y la propensión 0:** el plan pedía propensión mayor que 0 para todo lo bloqueable, pero un tope de monto obliga a que sea 0 por encima. Se admite solo sobre el tope o en casos marcados como excluidos, y se informa cuánto queda sin medir.
+
+**Cota de Hoeffding y no aproximación normal:** la propensión cambia entre casos y hay bandas con muy pocos eventos esperados, donde la normal da falsas alarmas. La cota vale con cualquier tamaño, a cambio de detectar menos con pocos datos.
+
+**Versión de las reglas:** `fr-features-point-in-time` y `fr-exploracion-con-propension` siguen en v1. En `draft` no llegaron a exigirse, así que esta es su primera versión vigente.
+
+**Afuera por ahora:** el cálculo de métricas ponderadas por propensión. Se suma cuando haya una exploración real con la que probarlo.
+
 ## 2026-12-02 — Dominio de fraude
 
 **Decisión:** crear el dominio `fraud` con un marco común para cinco tipos (originación, transaccional, toma de cuenta, first-party y mulas), sus chequeos (`label_maturity.py`, `fraud_metrics.py`), la skill `fraud-ml` y un catálogo de 17 golden rules con prefijo `fr-`.
@@ -12,7 +28,7 @@ Registro breve de por qué el toolkit es como es. Una entrada por decisión, la 
 
 **Exploración como alerta y no bloqueante:** dejar pasar casos al azar cuesta plata y depende del apetito de riesgo. Lo bloqueante es registrar toda decisión, que no tiene ese costo.
 
-**Reglas en `draft`:** `fr-features-point-in-time` y `fr-exploracion-con-propension` esperan su chequeo. Pasan a `active` cuando exista.
+**Reglas en `draft`:** `fr-features-point-in-time` y `fr-exploracion-con-propension` esperan su chequeo. Pasan a `active` cuando exista (hecho: ver la entrada de arriba).
 
 **Hook aparte:** la lista de leakage de fraude va en `settings.fraud.example.json` y no en el ejemplo general, porque marcaría columnas válidas en proyectos de otros dominios.
 
