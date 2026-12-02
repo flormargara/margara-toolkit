@@ -1,6 +1,6 @@
 ---
 name: ml-practices
-description: Buenas prácticas de ML supervisado con datos en el tiempo (clasificación, regresión, ranking), independientes del dominio. Usar al plantear el problem framing de un modelo, armar el universo y las particiones (out-of-time, snapshots, backtesting), revisar data leakage, construir y seleccionar features, definir la spec, baselines y experimentos, buscar hiperparámetros, calibrar, comparar la población de entrenamiento con la de predicción (validación adversarial), diseñar un grupo de control o un piloto, monitorear drift o decidir un reentrenamiento (champion/challenger), revisar trazabilidad o documentar un modelo. Para scores de riesgo crediticio usar credit-scoring-ml; para cobranzas, collections-ml.
+description: Buenas prácticas de ML supervisado con datos en el tiempo (clasificación, regresión, ranking), independientes del dominio. Usar al plantear el problem framing de un modelo, armar el universo y las particiones (out-of-time, snapshots, backtesting), revisar data leakage, construir y seleccionar features, definir la spec, baselines y experimentos, buscar hiperparámetros, calibrar, comparar la población de entrenamiento con la de predicción (validación adversarial), diseñar un grupo de control o un piloto, monitorear drift o decidir un reentrenamiento (champion/challenger), revisar trazabilidad o documentar un modelo. Para scores de riesgo crediticio usar credit-scoring-ml; para cobranzas, collections-ml; para fraude, fraud-ml.
 ---
 
 # Prácticas de ML supervisado

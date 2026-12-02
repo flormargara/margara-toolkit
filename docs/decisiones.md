@@ -2,6 +2,21 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-02 — Dominio de fraude
+
+**Decisión:** crear el dominio `fraud` con un marco común para cinco tipos (originación, transaccional, toma de cuenta, first-party y mulas), sus chequeos (`label_maturity.py`, `fraud_metrics.py`), la skill `fraud-ml` y un catálogo de 17 golden rules con prefijo `fr-`.
+
+**Cómo se apila:** solo sobre `ml-foundations`. No enlaza ni se compone con `credit-scoring` ni `collections`. Las reglas de crédito (WoE, PD, roll rate) no aplican, y algunas dan señales falsas: la alarma de AUC > 0.90 saltaría en casi todo modelo transaccional. El costo es que la frontera entre el first-party fraud y el impago se escribe en fraude, y en un proyecto que use los dos dominios hay que acordarla.
+
+**Métricas:** la que decide se mide en el punto de operación, con un umbral elegido en otro conjunto. Los eventos sin target cuentan como volumen y alertas, pero no como legítimos.
+
+**Exploración como alerta y no bloqueante:** dejar pasar casos al azar cuesta plata y depende del apetito de riesgo. Lo bloqueante es registrar toda decisión, que no tiene ese costo.
+
+**Reglas en `draft`:** `fr-features-point-in-time` y `fr-exploracion-con-propension` esperan su chequeo. Pasan a `active` cuando exista.
+
+**Hook aparte:** la lista de leakage de fraude va en `settings.fraud.example.json` y no en el ejemplo general, porque marcaría columnas válidas en proyectos de otros dominios.
+
+**Excepción al criterio de crecimiento:** el dominio nace de un relevamiento de fuentes públicas, no de un proyecto propio. Hay que ajustarlo con el primer caso real; las señales de first-party, sobre todo, son una hipótesis de trabajo.
 ## 2026-12-02 — Punto de operación como métrica principal en `promotion.py`
 
 **Decisión:** `promotion.py` suma `--metric recall_at_alert_rate --alert-rate <tasa>`, `--metric recall_at_fpr --fpr <tasa>` y `--metric pr_auc`. Usan el mismo margen mínimo y el mismo bootstrap pareado. El valor por defecto sigue siendo `auc` y los usos con `auc` y `ks` deciden igual que antes.
@@ -16,7 +31,7 @@ Registro breve de por qué el toolkit es como es. Una entrada por decisión, la 
 
 **Reglas de ai-mllc:** `ml-regla-de-promocion` pasa a v2. A diferencia de cuando se sumó KS, cambia lo que exige: con un evento raro y una franja chica pide el punto de operación, y margen e intervalo a la vez. La v2 reemplaza a la v1 en el catálogo, que tiene una sola versión por regla.
 
-**Pendiente:** la regla de promoción del dominio `fraud` pasa a usar esta métrica cuando los dos cambios estén en `main`.
+**En fraude:** `fr-monitoreo-con-etiqueta-demorada` pide promover con esta métrica.
 
 ## 2026-11-27 — KS como métrica principal en `promotion.py`
 

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/projects/margara-toolkit/domains/ml-foundations/checks/check_leakage.py\" --hook --include 'src/**' --include 'notebooks/**' --include 'sql/**'"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/projects/margara-toolkit/domains/ml-foundations/checks/check_leakage.py\" --hook --patterns \"$HOME/projects/margara-toolkit/domains/fraud/checks/forbidden_columns.example.txt\" --include 'src/**' --include 'notebooks/**' --include 'sql/**'"
+          }
+        ]
+      }
+    ]
+  }
+}

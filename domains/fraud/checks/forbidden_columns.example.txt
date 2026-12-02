@@ -1,0 +1,53 @@
+# Patrones de columnas prohibidas como features en modelos de fraude
+# (expresiones regulares, una por línea).
+# Copiar como forbidden_columns.txt en la raíz de cada proyecto, combinar con la
+# lista genérica de domains/ml-foundations/checks/ y ajustar a los nombres reales.
+# Se comparan sin distinguir mayúsculas/minúsculas contra nombres de columnas y código.
+#
+# Los patrones detectan la palabra al principio del nombre o después de "_"
+# (tiene_contracargo, tarjeta_bloqueada).
+# Las variables de eventos anteriores, calculadas a la fecha de corte, son válidas
+# (por ejemplo, cantidad de reclamos previos). Nombrarlas con "_prev" o "_hist"
+# (cant_reclamos_prev_90d): los patrones las excluyen.
+#
+# Para permitir otro uso legítimo (por ejemplo, la construcción del target), agregar
+# el comentario "leakage-ok" en esa misma línea del código.
+#
+# Los patrones detectan nombres, no cálculos: una feature de riesgo que usa etiquetas
+# sin demora y tiene un nombre inocente no se detecta acá (ver knowledge/03-leakage.md).
+
+# Etiquetas y reclamos (son el target, o se conocen después del evento)
+(?:\b|_)chargeback(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)contracargo(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)cbk(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)desconoc(?!id[oa])(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)reclam(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)disputa(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)dispute(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)denuncia(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)fraude_confirmado\w*
+(?:\b|_)flag_fraude\w*
+(?:\b|_)is_fraud\w*
+(?:\b|_)fecha_etiqueta\w*
+
+# Estado de la cuenta o del medio de pago después del evento
+(?:\b|_)bloquead(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)bloqueo(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)reemision(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)reemitid(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)estado_cuenta_actual\w*
+(?:\b|_)estado_tarjeta_actual\w*
+(?:\b|_)cuenta_cerrada\w*
+(?:\b|_)fecha_cierre_cuenta\w*
+
+# Revisión manual y decisiones de la política vigente
+(?:\b|_)resultado_revision\w*
+(?:\b|_)revision_manual(?!\w*_(?:prev|hist)(?:_|\b))\w*
+(?:\b|_)analista\w*
+(?:\b|_)caso_abierto\w*
+(?:\b|_)motivo_cierre\w*
+(?:\b|_)decision_regla\w*
+(?:\b|_)reglas?_disparadas?\w*
+(?:\b|_)score_vigente\w*
+(?:\b|_)decision_final\w*
+(?:\b|_)accion_tomada\w*
