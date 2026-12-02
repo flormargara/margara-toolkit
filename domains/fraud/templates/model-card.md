@@ -193,6 +193,10 @@ Referencia del monitoreo: métrica de la validación final de esta versión y ar
 | Modelo | PSI de la predicción | | > 0.25 | | |
 | Datos | Gate de entradas: esquema, volumen, frescura | Cada corrida | Falla cerrada | | |
 
+Frecuencia de reentrenamiento, ventana y caída medida en backtesting:
+
+Respuesta a incidentes (enlace, quién decide, última prueba del respaldo):
+
 Regla de promoción (margen mínimo para reemplazar al vigente):
 
 ## 10. Historial de cambios

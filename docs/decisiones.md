@@ -2,6 +2,18 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-02 — Deriva y monitoreo en fraude
+
+**Decisión:** sumar `07-deriva-y-monitoreo.md` a `fraud`, organizado por cuándo se conoce cada señal (horas, días, etiquetas maduras), con respuesta a desvíos, reentrenamiento e incidentes.
+
+**Sin chequeo nuevo:** `psi.py`, `label_maturity.py`, `fraud_metrics.py` y `promotion.py` cubren lo que se puede verificar con un CSV. Los indicadores en tiempo real dependen de la plataforma de cada proyecto.
+
+**La frecuencia de reentrenamiento se mide:** no se fija un número. Sale de un backtesting, y el horizonte de la etiqueta limita cuánto ayuda reentrenar más seguido.
+
+**Regla de ai-mllc:** `fr-monitoreo-con-etiqueta-demorada` sigue en v1. Ya pedía definir la frecuencia; ahora dice de dónde sale y remite al archivo nuevo.
+
+**Regulación aparte:** va en otro cambio, porque antes hay que leer las normas.
+
 ## 2026-12-02 — Features y sesgo por reglas en fraude
 
 **Decisión:** sumar a `fraud` los archivos `04-features.md` y `06-reglas-y-sesgo.md`, los chequeos `check_point_in_time.py` y `check_exploration.py`, y la ficha y el checklist propios. Las dos reglas que esperaban su chequeo pasan a `active`.

@@ -12,4 +12,6 @@ Reglas específicas de fraude. Se usan junto con `ml-guardrails.md`, que tiene l
 - El umbral no se elige en la validación final.
 - Siempre se compara contra las reglas vigentes, con la misma tasa de alertas.
 - La exploración de lo bloqueado es al azar, con topes aprobados y la propensión registrada para todo evento (`check_exploration.py`).
+- El fraude de las últimas semanas no maduró: comparar cohortes a igual edad y no leer su baja como mejora.
+- Monitorear la tasa de alertas y la cola del score, no solo el PSI. Con cada modelo nuevo se vuelve a elegir el umbral.
 - Los umbrales y la acción de cada banda los decide el dueño del riesgo de fraude.
