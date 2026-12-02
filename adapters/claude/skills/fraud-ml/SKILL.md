@@ -48,6 +48,7 @@ Propios de fraude, en `checks/`:
 |---|---|
 | Madurez de las etiquetas | `python3 checks/label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`: curva de llegada, horizonte sugerido y madurez de las cohortes del train |
 | Métricas en el punto de operación | `python3 checks/fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`: recall, monto, FP por fraude y alertas por día, por período |
+| Promoción | `python3 ml-foundations/checks/promotion.py cohorte.csv --champion <col> --challenger <col> --metric recall_at_alert_rate --alert-rate <tasa>` (o `--metric recall_at_fpr --fpr <tasa>`), nunca con AUC o KS como principal |
 | Leakage | `python3 ml-foundations/checks/check_leakage.py --features lista.txt --patterns checks/forbidden_columns.example.txt` (en un proyecto, con su `forbidden_columns.txt`) |
 
 Además, los genéricos de `ml-foundations/checks/` (`target_profile.py`, `check_universe.py` con el horizonte de la curva, `check_dataset.py`, `check_concentration.py`, `check_traceability.py`, `psi.py`).

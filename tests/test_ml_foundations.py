@@ -266,11 +266,15 @@ class PromotionTest(CheckTest):
         r = run(PROMOTION, self.cohort(), "--champion", "v3", "--challenger", "v9")
         self.assertFails(r, "faltan columnas: v9", code=2)
 
-    def test_ks_calculado(self):
+    def module(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("promotion", PROMOTION)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
+        return mod
+
+    def test_ks_calculado(self):
+        mod = self.module()
         self.assertEqual(mod.ks([0, 0, 1, 1], [0.1, 0.2, 0.3, 0.4]), 1.0)
         self.assertEqual(mod.ks([0, 1, 0, 1], [0.5] * 4), 0.0)
         self.assertEqual(mod.ks([0, 1, 1, 0], [0.1, 0.2, 0.3, 0.4]), 0.5)
@@ -319,6 +323,131 @@ class PromotionTest(CheckTest):
         self.assertPasses(r)
         self.assertIn("empeora el AUC más que la tolerancia", r.stdout)
         self.assertIn("DECISIÓN: champion", r.stdout)
+
+    def test_recall_at_alert_rate_calculado(self):
+        recall = self.module().recall_at_alert_rate
+        y, p = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0]
+        self.assertEqual(recall(y, p, 0.1), 0.5)
+        self.assertEqual(recall(y, p, 0.2), 0.5)
+        self.assertEqual(recall(y, p, 0.3), 1.0)
+        # Cupo fraccionario: 2,5 alertas toman media fila de la tercera.
+        self.assertAlmostEqual(recall(y, p, 0.25), 0.75)
+
+    def test_recall_at_fpr_calculado(self):
+        recall = self.module().recall_at_fpr
+        y, p = [1, 0, 1, 0, 1, 0, 0], [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3]
+        # Con un no evento de cupo entran también los eventos que vienen justo después.
+        self.assertAlmostEqual(recall(y, p, 0.25), 2 / 3)
+        self.assertAlmostEqual(recall(y, p, 0.5), 1.0)
+        # 0.29 · 100 no llega a 29 en punto flotante; el evento después del no evento 29 entra igual.
+        self.assertEqual(recall([0] * 29 + [1] + [0] * 71, list(range(101, 0, -1)), 0.29), 1.0)
+
+    def test_pr_auc_calculado(self):
+        pr_auc = self.module().pr_auc
+        self.assertEqual(pr_auc([1, 1, 0, 0], [0.9, 0.8, 0.2, 0.1]), 1.0)
+        self.assertAlmostEqual(pr_auc([1, 0, 1, 0], [0.9, 0.8, 0.7, 0.6]), 0.5 * 1 + 0.5 * 2 / 3)
+        self.assertEqual(pr_auc([1, 0, 0, 0], [0.5] * 4), 0.25)
+
+    def test_empates_no_dependen_del_orden_de_las_filas(self):
+        mod = self.module()
+        # Una fila clara arriba y cuatro empatadas con un evento: con cupo para dos de ellas entra la mitad.
+        y, p = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0.9] + [0.5] * 4 + [0.1] * 5
+        self.assertAlmostEqual(mod.recall_at_alert_rate(y, p, 0.3), 0.75)
+        self.assertAlmostEqual(mod.recall_at_fpr(y, p, 1.5 / 8), 0.75)
+        rows = list(zip(y, p))[::-1]
+        ry, rp = [r[0] for r in rows], [r[1] for r in rows]
+        for metric, extra in [(mod.recall_at_alert_rate, [0.3]), (mod.recall_at_fpr, [1.5 / 8]), (mod.pr_auc, [])]:
+            self.assertAlmostEqual(metric(y, p, *extra), metric(ry, rp, *extra))
+
+    def rare_cohort(self, n, events, top_champion, top_challenger, shift=1.5, shift_challenger=None, seed=11):
+        """Evento raro. Cada modelo pone en el 0,1% más alto la cantidad pedida de eventos y completa
+        con no eventos; el resto se ordena con el mismo ruido en los dos. Los dos usan la misma escala de probabilidades,
+        así la calibración casi no cambia y la diferencia está solo en el orden."""
+        rng = random.Random(seed)
+        y = [1] * events + [0] * (n - events)
+        alerts = n // 1000
+        noise = [rng.gauss(0, 1) for _ in range(n)]
+        grid = sorted((2 * events / n * rng.random() for _ in range(n)), reverse=True)
+
+        def scores(top_events, mean):
+            top = rng.sample(range(events), top_events) + rng.sample(range(events, n), alerts - top_events)
+            z = [noise[i] + mean * t for i, t in enumerate(y)]
+            for i in top:
+                z[i] = 100 + rng.random()
+            p = [0.0] * n
+            for value, i in zip(grid, sorted(range(n), key=z.__getitem__, reverse=True)):
+                p[i] = value
+            return p
+
+        champion = scores(top_champion, shift)
+        challenger = scores(top_challenger, shift if shift_challenger is None else shift_challenger)
+        rows = [[i, t, f"{a:.9f}", f"{b:.9f}"] for i, (t, a, b) in enumerate(zip(y, champion, challenger))]
+        return self.csv("r.csv", ["id", "target", "v3", "v4"], rows)
+
+    def decide(self, path, *extra):
+        out = self.tmp / "d.json"
+        r = self.promote(path, "--json", out, *extra)
+        self.assertPasses(r)
+        return json.loads(out.read_text(encoding="utf-8")), r.stdout
+
+    ALERTS = ["--metric", "recall_at_alert_rate", "--alert-rate", "0.001"]
+
+    def test_el_punto_de_operacion_promueve_donde_el_auc_no(self):
+        # 20 alertas: el champion acierta 2 y el challenger 18. En el resto, el challenger es algo peor.
+        path = self.rare_cohort(20000, 200, 2, 18, shift_challenger=1.42)
+        by_auc, _ = self.decide(path, "--metric", "auc")
+        self.assertLess(abs(by_auc["diff"]), 0.01)
+        self.assertEqual(by_auc["decision"], "champion")
+        by_recall, out = self.decide(path, *self.ALERTS)
+        self.assertEqual(by_recall["decision"], "challenger")
+        self.assertAlmostEqual(by_recall["diff"], 16 / 200)
+        self.assertEqual((by_recall["quota"], by_recall["require"]), (20, "both"))
+        self.assertIn("recall máximo posible con ese cupo: 0.1000", out)
+
+    def test_el_punto_de_operacion_frena_al_peor_en_la_franja(self):
+        # Al revés: el challenger gana en AUC y pierde en el 0,1% que se alerta.
+        path = self.rare_cohort(20000, 200, 18, 2, shift_challenger=2.2)
+        self.assertEqual(self.decide(path, "--metric", "auc")[0]["decision"], "challenger")
+        self.assertEqual(self.decide(path, *self.ALERTS)[0]["decision"], "champion")
+
+    def test_pocos_positivos_intervalo_ancho_no_promueve(self):
+        # 35 eventos: acertar 5 en lugar de 3 supera el margen, pero son dos eventos.
+        path = self.rare_cohort(20000, 35, 3, 5)
+        d, _ = self.decide(path, *self.ALERTS)
+        lo, hi = d["diff_ci"]
+        self.assertGreater(d["diff"], 0.01)
+        self.assertLess(lo, 0)
+        self.assertGreater(hi - lo, 0.15)
+        self.assertEqual(d["decision"], "champion")
+        # Con la regla de auc y ks (margen o intervalo) habría ganado por azar.
+        self.assertEqual(self.decide(path, *self.ALERTS, "--require", "either")[0]["decision"], "challenger")
+
+    def test_recall_at_fpr_y_pr_auc_deciden(self):
+        path = self.cohort(champion_noise=1.5)
+        for extra, label in [(["--metric", "recall_at_fpr", "--fpr", "0.05"], "recall con FPR 5%"),
+                             (["--metric", "pr_auc"], "PR-AUC")]:
+            with self.subTest(metric=extra[1]):
+                d, out = self.decide(path, *extra)
+                self.assertEqual(d["decision"], "challenger")
+                self.assertIn(extra[1], d["metrics"]["v4"])
+                self.assertIn(f"métrica principal: {label}", out)
+
+    def test_cupo_menor_que_una_alerta(self):
+        r = self.promote(self.cohort(n=600), *self.ALERTS)
+        self.assertPasses(r)
+        self.assertIn("DECISIÓN: champion — datos insuficientes: el punto de operación", r.stdout)
+
+    def test_avisa_si_la_tolerancia_de_calibracion_no_frena(self):
+        path = self.rare_cohort(20000, 35, 3, 3)
+        self.assertIn("AVISO: --cal-tolerance", self.decide(path, *self.ALERTS)[1])
+        self.assertNotIn("AVISO", self.decide(path, *self.ALERTS, "--cal-tolerance", "0.0002")[1])
+
+    def test_parametros_del_punto_de_operacion(self):
+        path = self.cohort(n=200)
+        self.assertFails(self.promote(path, "--metric", "recall_at_alert_rate"), "necesita --alert-rate", code=2)
+        self.assertFails(self.promote(path, "--metric", "recall_at_fpr"), "necesita --fpr", code=2)
+        self.assertFails(self.promote(path, "--alert-rate", "0.01"), "solo se usa con", code=2)
+        self.assertFails(self.promote(path, *self.ALERTS[:3], "1.5"), "entre 0 y 1", code=2)
 
 
 class InputsTest(CheckTest):

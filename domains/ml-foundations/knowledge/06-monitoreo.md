@@ -90,7 +90,24 @@ Reglas:
 
 Una mejora mínima es ruido: reemplazar un modelo tiene costos (recalibrar, comunicar, monitorear).
 
-`checks/promotion.py` aplica esta regla sobre la cohorte, con AUC (por defecto) o KS como métrica de orden (`--metric`) y el error de calibración por deciles. Reporta siempre AUC, Gini y KS; con `--secondary-tolerance` la métrica que no es principal tampoco puede empeorar más que ese valor. El margen, las tolerancias y el filtro del grupo de control se pasan por parámetro y se dejan escritos en la spec.
+`checks/promotion.py` aplica esta regla sobre la cohorte, con la métrica principal que fija la spec (`--metric`: AUC por defecto, KS, PR-AUC o un punto de operación) y el error de calibración por deciles. Reporta siempre AUC, Gini y KS; con `--secondary-tolerance` la secundaria (KS si la principal es AUC, AUC en los demás casos) tampoco puede empeorar más que ese valor. El margen, las tolerancias y el filtro del grupo de control se pasan por parámetro y se dejan escritos en la spec.
+
+### Eventos raros: decidir en el punto de operación
+
+Si el modelo actúa sobre una franja muy chica (por ejemplo, se alerta el 0,1% de los casos), el AUC y el KS no alcanzan. Resumen toda la curva, y casi toda la curva queda fuera de la franja. Pueden promover al modelo peor justo donde se usa. En ese caso la métrica principal es la del punto de operación:
+
+| Métrica | Cuándo |
+|---|---|
+| `--metric recall_at_alert_rate --alert-rate 0.001` | La capacidad es fija: se revisa una cantidad de casos por día |
+| `--metric recall_at_fpr --fpr 0.01` | El límite es la molestia: cuántos casos buenos se pueden frenar |
+| `--metric pr_auc` | El punto de operación todavía no está definido |
+
+- **Fijar el punto antes de comparar.** La tasa sale de la operación y queda en la spec. Probar varias y quedarse con la que favorece al challenger es elegir el resultado.
+- **Margen e intervalo, los dos.** Con estas métricas el script exige ambos por defecto. Con pocos eventos, uno más o uno menos supera cualquier margen: con 35 eventos, cada uno vale casi 0,03 de recall. Si el intervalo es ancho, falta cohorte. Juntar más meses maduros, no bajar la exigencia.
+- **Mirar el recall máximo.** Si hay menos alertas que eventos, el recall no puede llegar a 1. Con 20 alertas y 200 eventos, el techo es 0,10. El margen mínimo se fija en esa escala; el script informa el techo.
+- **Cohorte con la tasa real.** El recall con alertas fijas y la PR-AUC cambian si se submuestrean los no eventos. El recall con FPR fijo no.
+- **Ajustar las tolerancias de calibración.** El valor por defecto de `--cal-tolerance` (0,005) puede ser mayor que la tasa de eventos, y entonces no frena nada. El script avisa. Bajarlo, junto con `--min-cal-gain`, a una fracción de la tasa.
+- **Empates.** Si el cupo se agota dentro de un grupo con el mismo score, se cuenta el recall esperado al desempatar al azar. Si producción desempata de otra forma (por monto, por ejemplo), ese criterio tiene que estar dentro del score que se compara.
 
 ## Reentrenamiento automático
 

@@ -80,7 +80,16 @@ Cuidado con la ventaja de las reglas: si lo que bloquearon quedó como positivo 
 
 ## Promoción de un modelo nuevo
 
-`promotion.py` decide hoy por AUC o KS. En fraude no alcanza: antes de promover, comparar champion y challenger con `fraud_metrics.py`, con la misma tasa de alertas y sobre la misma cohorte madura. Si los intervalos del recall se superponen mucho, falta evidencia y se queda el champion.
+Aplica `ml-foundations/knowledge/06-monitoreo.md`, "Eventos raros: decidir en el punto de operación". En fraude la promoción no se decide por AUC ni KS:
+
+- **Capacidad de revisión fija:** `promotion.py cohorte.csv --champion <col> --challenger <col> --metric recall_at_alert_rate --alert-rate <tasa>`.
+- **Acción automática con un límite de fricción:** lo mismo con `--metric recall_at_fpr --fpr <tasa>`.
+
+La tasa es la de la spec y se fija antes de comparar. Con estas métricas hacen falta a la vez el margen mínimo y el intervalo de la diferencia.
+
+- **Qué no mira:** `promotion.py` cuenta fraudes, no plata, y elige el corte de cada modelo sobre la misma cohorte. Antes de reemplazar al vigente, correr `fraud_metrics.py` para los dos, con el umbral fijado en otro conjunto, y verificar que el challenger no pierda monto detectado ni supere la capacidad.
+- **Filas sin target:** `promotion.py` las descarta. Si son muchas, la tasa de alertas de la cohorte no es la de producción.
+- **Cohorte:** madura según `label_maturity.py`. Lo que bloqueó el champion no tiene resultado, y eso sesga la comparación.
 
 ## Qué reportar
 

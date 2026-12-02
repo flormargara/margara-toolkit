@@ -17,6 +17,21 @@ Registro breve de por qué el toolkit es como es. Una entrada por decisión, la 
 **Hook aparte:** la lista de leakage de fraude va en `settings.fraud.example.json` y no en el ejemplo general, porque marcaría columnas válidas en proyectos de otros dominios.
 
 **Excepción al criterio de crecimiento:** el dominio nace de un relevamiento de fuentes públicas, no de un proyecto propio. Hay que ajustarlo con el primer caso real; las señales de first-party, sobre todo, son una hipótesis de trabajo.
+## 2026-12-02 — Punto de operación como métrica principal en `promotion.py`
+
+**Decisión:** `promotion.py` suma `--metric recall_at_alert_rate --alert-rate <tasa>`, `--metric recall_at_fpr --fpr <tasa>` y `--metric pr_auc`. Usan el mismo margen mínimo y el mismo bootstrap pareado. El valor por defecto sigue siendo `auc` y los usos con `auc` y `ks` deciden igual que antes.
+
+**Por qué:** con eventos raros el modelo opera en una franja muy chica. El AUC y el KS resumen toda la curva y pueden promover al peor en esa franja. Los tests tienen los dos casos: AUC casi igual con recall muy distinto en el 0,1% de alertas, y un challenger que gana en AUC y pierde en la franja. Va en `ml-foundations` porque sirve para cualquier evento raro, no solo fraude.
+
+**Margen e intervalo por defecto en las tres nuevas:** `--require` vale `both` en lugar de `either`. Con 35 eventos, acertar dos más suma 0,057 de recall y supera el margen por azar. `--require either` sigue disponible si se pide.
+
+**Desempate:** el cupo no se redondea y, si se agota dentro de un grupo de scores iguales, el grupo aporta la fracción de sus eventos que entra. Es el recall esperado al desempatar al azar. Se descartó desempatar por orden de fila, porque el resultado dependería de cómo se exportó el CSV, y también incluir o excluir el grupo entero, porque un modelo con pocos valores distintos alertaría más o menos que el otro.
+
+**Calibración:** la tolerancia por defecto no cambia, pero el script avisa si no es menor que la tasa de eventos, porque ahí no frena nada.
+
+**Reglas de ai-mllc:** `ml-regla-de-promocion` pasa a v2. A diferencia de cuando se sumó KS, cambia lo que exige: con un evento raro y una franja chica pide el punto de operación, y margen e intervalo a la vez. La v2 reemplaza a la v1 en el catálogo, que tiene una sola versión por regla.
+
+**En fraude:** `fr-monitoreo-con-etiqueta-demorada` pide promover con esta métrica.
 
 ## 2026-11-27 — KS como métrica principal en `promotion.py`
 
