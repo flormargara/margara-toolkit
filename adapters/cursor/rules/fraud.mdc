@@ -20,6 +20,8 @@ Aplican todas las reglas de `ml-foundations.mdc`. Además:
 - El umbral se elige en un conjunto y se mide en otro.
 - Siempre se compara contra las reglas vigentes, con la misma tasa de alertas.
 - Se registran score, versión, reglas y acción de toda decisión, también las bloqueadas.
+- El fraude de las últimas semanas no maduró: comparar cohortes a igual edad.
+- Monitorear la tasa de alertas y la cola del score, no solo el PSI. Con cada modelo nuevo se vuelve a elegir el umbral.
 - Los umbrales los decide el dueño del riesgo de fraude.
 - La exploración de lo bloqueado es al azar, con topes aprobados y la propensión registrada para todo evento.
 

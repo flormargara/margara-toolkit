@@ -65,5 +65,6 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 - La métrica que decide se mide en el punto de operación con `domains/fraud/checks/fraud_metrics.py`, contra las reglas vigentes y con la misma tasa de alertas. Nunca solo AUC-ROC.
 - Se registra toda decisión, también las bloqueadas; los umbrales los decide el dueño del riesgo de fraude.
 - Si se deja pasar una parte de lo bloqueado para medirlo, es al azar, con topes aprobados y la propensión registrada: `domains/fraud/checks/check_exploration.py`.
+- Monitoreo en tres velocidades (horas, días, etiquetas maduras), con cohortes comparadas a igual edad: `domains/fraud/knowledge/07-deriva-y-monitoreo.md`.
 - Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
 - Empezar por `domains/fraud/templates/problem-framing.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.

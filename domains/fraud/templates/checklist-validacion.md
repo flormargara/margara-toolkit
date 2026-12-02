@@ -87,7 +87,9 @@ Marcar cada punto. Si un punto no aplica o no se cumple, dejarlo sin marcar y es
 - [ ] Exploración decidida: con topes, propensión y aprobación, y `check_exploration.py` en verde una vez que corre; o la decisión de no explorar, con su consecuencia
 - [ ] Grupo de control diseñado si la acción cambia el resultado
 - [ ] Monitoreo en tres capas con umbrales y responsable
-- [ ] Monitoreo en tres velocidades: tiempo real, días y etiquetas maduras
+- [ ] Monitoreo en tres velocidades (tiempo real, días y etiquetas maduras), con tasa de alertas y cola del score además del PSI
+- [ ] Frecuencia de reentrenamiento justificada con backtesting
+- [ ] Respuesta a incidentes escrita y respaldo probado; reglas de contención con dueño y vencimiento
 - [ ] Monitoreo referido a la validación final de la versión vigente y a los artefactos del modelo vigente
 - [ ] Gate de entradas (esquema, volumen, frescura) antes de cada corrida, con falla cerrada
 - [ ] Ficha de impacto con contrafactual y ventana de maduración
