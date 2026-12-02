@@ -34,7 +34,7 @@ Con `check_universe.py --horizon-days <horizonte>` el chequeo 2 (sin solapamient
 
 Hay dos tipos de etiqueta con demoras distintas:
 
-- **Feedback de alertas:** las alertas que revisaron los analistas tienen su resultado en horas o días. Es la información más reciente, pero solo existe para lo que el sistema alertó (sesgo de selección, ver el archivo de reglas y sesgo de selección cuando esté).
+- **Feedback de alertas:** las alertas que revisaron los analistas tienen su resultado en horas o días. Es la información más reciente, pero solo existe para lo que el sistema alertó (sesgo de selección, ver `06-reglas-y-sesgo.md`).
 - **Etiquetas demoradas:** los reclamos y contracargos de todo lo que pasó llegan semanas después y cubren también lo que no se alertó.
 
 Dal Pozzolo et al. (IEEE TNNLS, 2018) muestran que conviene tratarlas por separado: un modelo entrenado con el feedback reciente y otro con las etiquetas demoradas, combinados. Como mínimo, no mezclar en un mismo train las semanas recientes con solo feedback de alertas (donde lo no alertado figura como legítimo) y las semanas viejas con etiquetas maduras, sin marcarlo.

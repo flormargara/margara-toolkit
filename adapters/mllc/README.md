@@ -48,7 +48,7 @@ python3 ~/projects/margara-toolkit/adapters/mllc/compose.py ml-foundations fraud
 - La carpeta es la de configuración de ai-mllc en el proyecto: `.claude/` en Claude Code (`.cursor/`, `.kiro/` o `.github/` en las otras herramientas).
 - Si el bootstrap de ai-mllc ya sembró un catálogo de referencia, reemplazarlo con `--force`. Sus tres reglas de referencia ya están incluidas en el catálogo del toolkit.
 - `--check` valida todos los catálogos sin escribir nada. El formato que valida es el mismo que exige el núcleo de ai-mllc.
-- Hay catálogo para `ml-foundations` (31 reglas, prefijo `ml-`), `credit-scoring` (20, `cr-`), `collections` (13, `co-`) y `fraud` (17, `fr-`; 2 en `draft` hasta que exista su chequeo). Los de dominio solo suman lo propio: no repiten las reglas generales.
+- Hay catálogo para `ml-foundations` (31 reglas, prefijo `ml-`), `credit-scoring` (20, `cr-`), `collections` (13, `co-`) y `fraud` (17, `fr-`). Los de dominio solo suman lo propio: no repiten las reglas generales.
 - En cobranzas, las reglas de crédito pensadas para originación (por ejemplo `cr-sesgo-de-seleccion`, `cr-punto-de-corte`) se evalúan como `no_aplica` cuando no corresponden.
 - `tests/test_mllc_catalogs.py` verifica el formato y que cada comando que nombra una regla use un chequeo y flags que existen.
 

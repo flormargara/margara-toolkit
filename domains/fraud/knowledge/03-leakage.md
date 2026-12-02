@@ -38,4 +38,4 @@ Las features que agregan etiquetas sobre una entidad (fraude por comercio, por t
 
 `domains/fraud/checks/forbidden_columns.example.txt` tiene los patrones de fraude. Para un proyecto, combinarla con la lista genérica de `ml-foundations/checks/forbidden_columns.example.txt` en un `forbidden_columns.txt` en la raíz del proyecto y ajustarla a los nombres reales de las columnas.
 
-Los patrones detectan nombres, no el cálculo: una feature de riesgo sin demora con un nombre inocente (`riesgo_comercio_7d`) no la detecta `check_leakage.py`. Para esas, la revisión manual de las 10 variables más importantes y el diccionario de variables con su demora d.
+Los patrones detectan nombres, no el cálculo: una feature de riesgo sin demora con un nombre inocente (`riesgo_comercio_7d`) no la detecta `check_leakage.py`. Para esas está `check_point_in_time.py`, que recalcula las features desde el log de eventos (`04-features.md`), además de la revisión manual de las 10 variables más importantes y el diccionario de variables con su demora d.

@@ -1,6 +1,6 @@
 # Golden rules de fraud
 
-Catálogo de reglas de `domains/fraud` en el formato de golden rules de ai-mllc. Se compone solo con `ml-foundations`: `compose.py ml-foundations fraud`. Acá solo va lo propio de fraude. Cada regla remite al archivo del toolkit que la explica. Los chequeos viven en `~/projects/margara-toolkit/domains/fraud/checks/` y `~/projects/margara-toolkit/domains/ml-foundations/checks/`; el código de salida 0 es `cumple`, 1 es `no_cumple`, y si no se pudo correr por falta de insumos es `evidencia_insuficiente`. Las reglas en `draft` esperan un chequeo que todavía no existe.
+Catálogo de reglas de `domains/fraud` en el formato de golden rules de ai-mllc. Se compone solo con `ml-foundations`: `compose.py ml-foundations fraud`. Acá solo va lo propio de fraude. Cada regla remite al archivo del toolkit que la explica. Los chequeos viven en `~/projects/margara-toolkit/domains/fraud/checks/` y `~/projects/margara-toolkit/domains/ml-foundations/checks/`; el código de salida 0 es `cumple`, 1 es `no_cumple`, y si no se pudo correr por falta de insumos es `evidencia_insuficiente`.
 
 ## fr-problem-framing (v1)
 
@@ -70,9 +70,9 @@ Correr `python3 check_leakage.py --features <lista.txt> --patterns <forbidden_co
 - fuerza: bloqueante
 - etapa: features
 - mecanismo: check_determinista
-- estado: draft
+- estado: active
 
-Las features de velocidad usan una ventana estrictamente anterior al evento. Las que agregan etiquetas usan además una demora d, y solo etiquetas ya conocidas en la fecha de corte. Mientras no exista el chequeo que las recalcula desde el log de eventos, mostrar el código y la demora d de cada una. Ver `03-leakage.md`, "Features de riesgo con demora".
+Las features de velocidad usan una ventana estrictamente anterior al evento. Las que agregan etiquetas usan además una demora d, y solo etiquetas ya conocidas en la fecha de corte. Correr `python3 check_point_in_time.py --log <log.csv> --dataset <muestra.csv> --spec <features.csv>` con todas las features de velocidad, novedad y riesgo en la spec. FAIL es `no_cumple`; si avisa que ninguna fila distingue el cálculo correcto del incorrecto, es `evidencia_insuficiente` para esa feature. De las que el chequeo no cubre (grafo, secuencias), mostrar el código y la demora d. Ver `domains/fraud/knowledge/04-features.md`.
 
 ## fr-score-externo-versionado (v1)
 
@@ -90,7 +90,7 @@ Los scores y listas externas (por ejemplo, el score de la Com. "A" 8473 del BCRA
 - mecanismo: atestacion
 - estado: active
 
-Atestar cómo se tratan en train y en la evaluación los eventos bloqueados y los no revisados, con su volumen. Lo bloqueado sin resultado conocido no se marca como legítimo ni como fraude confirmado: queda sin target. Decir qué zona de la población no tiene etiqueta por esa causa. Ver `00-flujo.md`, "Etapa 0", y `domains/ml-foundations/knowledge/05-poblacion-y-sesgo.md`.
+Atestar cómo se tratan en train y en la evaluación los eventos bloqueados y los no revisados, con su volumen. Lo bloqueado sin resultado conocido no se marca como legítimo ni como fraude confirmado: queda sin target. Decir qué zona de la población no tiene etiqueta por esa causa. Ver `domains/fraud/knowledge/06-reglas-y-sesgo.md`, "Qué etiqueta tiene cada evento".
 
 ## fr-baseline-reglas (v1)
 
@@ -142,9 +142,9 @@ Atestar, con una muestra real del registro, que toda decisión guarda score, ver
 - fuerza: alerta
 - etapa: deploy
 - mecanismo: check_determinista
-- estado: draft
+- estado: active
 
-Discutir si se deja pasar al azar una parte de lo que se bloquearía, para conocer su resultado. Si se hace: tope de monto y de volumen, propensión mayor que cero registrada para cada caso y aprobación del dueño del riesgo de fraude. Si no se hace, registrar que el recall y el FPR medidos no cubren lo bloqueado. El chequeo del registro todavía no existe.
+Discutir si se deja pasar al azar una parte de lo que se bloquearía, para conocer su resultado. Si se hace: tope de monto y de volumen, propensión mayor que cero registrada para cada caso (salvo reglas duras y montos sobre el tope, que quedan sin medir) y aprobación del dueño del riesgo de fraude. Con las decisiones acumuladas, del piloto o de producción, correr `python3 check_exploration.py <decisiones.csv> --max-amount <tope> --max-daily-count <n> --max-daily-amount <monto>`; FAIL es `no_cumple`. Antes de tener decisiones es `evidencia_insuficiente`. Si se decide no explorar, es `no_aplica` y se registra quién lo decidió y que el recall y el FPR medidos no cubren lo bloqueado. Ver `domains/fraud/knowledge/06-reglas-y-sesgo.md`, "Exploración con propensión".
 
 ## fr-monitoreo-con-etiqueta-demorada (v1)
 

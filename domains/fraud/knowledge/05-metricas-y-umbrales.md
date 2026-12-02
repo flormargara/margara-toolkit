@@ -89,7 +89,7 @@ La tasa es la de la spec y se fija antes de comparar. Con estas métricas hacen 
 
 - **Qué no mira:** `promotion.py` cuenta fraudes, no plata, y elige el corte de cada modelo sobre la misma cohorte. Antes de reemplazar al vigente, correr `fraud_metrics.py` para los dos, con el umbral fijado en otro conjunto, y verificar que el challenger no pierda monto detectado ni supere la capacidad.
 - **Filas sin target:** `promotion.py` las descarta. Si son muchas, la tasa de alertas de la cohorte no es la de producción.
-- **Cohorte:** madura según `label_maturity.py`. Lo que bloqueó el champion no tiene resultado, y eso sesga la comparación.
+- **Cohorte:** madura según `label_maturity.py`. Lo que bloqueó el champion no tiene resultado, y eso sesga la comparación (`06-reglas-y-sesgo.md`, "Comparar un modelo nuevo con el vigente").
 
 ## Qué reportar
 

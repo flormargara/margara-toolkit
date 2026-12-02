@@ -1,6 +1,6 @@
 ---
 name: fraud-ml
-description: Metodología para modelos de detección y prevención de fraude (originación e identidad sintética, transaccional en tarjetas y transferencias, toma de cuenta o ATO, first-party y bust-out, cuentas mula). Usar al definir el problem framing de un modelo de fraude, las fuentes y la madurez de las etiquetas (contracargos, desconocimientos, reclamos), las particiones con hueco de madurez, el leakage propio de fraude, las métricas en el punto de operación (recall, monto detectado, falsos positivos por fraude, tasa de alertas), los umbrales por capacidad de revisión y costo, la comparación con las reglas vigentes o el registro de decisiones. Incluye las prácticas generales de ML.
+description: Metodología para modelos de detección y prevención de fraude (originación e identidad sintética, transaccional en tarjetas y transferencias, toma de cuenta o ATO, first-party y bust-out, cuentas mula). Usar al definir el problem framing de un modelo de fraude, las fuentes y la madurez de las etiquetas (contracargos, desconocimientos, reclamos), las particiones con hueco de madurez, el leakage propio de fraude, las features de velocidad, dispositivo, destino y grafo calculadas al momento del evento, las métricas en el punto de operación (recall, monto detectado, falsos positivos por fraude, tasa de alertas), los umbrales por capacidad de revisión y costo, la comparación con las reglas vigentes, el tratamiento de lo bloqueado, la exploración con propensión o el registro de decisiones. Incluye las prácticas generales de ML.
 ---
 
 # Modelos de fraude
@@ -17,14 +17,14 @@ Seguir `references/00-flujo.md`, que indica para cada etapa el archivo general y
 | Fuentes de etiqueta, madurez y horizonte, friendly fraud, frontera con el impago | `references/01-target-y-etiquetas.md` |
 | Universo y particiones | `ml-foundations/knowledge/01-universo-particiones.md`, `references/02-particiones-y-validacion.md` |
 | Leakage | `ml-foundations/knowledge/02-leakage.md`, `references/03-leakage.md` |
-| Features y dataset | `ml-foundations/knowledge/03-features.md`, `ml-foundations/knowledge/03b-dataset.md` |
+| Features y dataset | `ml-foundations/knowledge/03-features.md`, `ml-foundations/knowledge/03b-dataset.md`, `references/04-features.md` |
 | Modelado, métricas, umbrales y costo | `ml-foundations/knowledge/04-modelado.md`, `references/05-metricas-y-umbrales.md` |
-| Sesgo de selección | `ml-foundations/knowledge/05-poblacion-y-sesgo.md` |
+| Reglas vigentes, lo bloqueado, exploración | `ml-foundations/knowledge/05-poblacion-y-sesgo.md`, `references/06-reglas-y-sesgo.md` |
 | Monitoreo y promoción | `ml-foundations/knowledge/06-monitoreo.md` |
 
-Lo específico de fraude sobre features, sesgo por reglas, deriva y regulación todavía no está escrito: en esas etapas, usar el archivo general y decir que falta la parte de fraude.
+Lo específico de fraude sobre deriva y regulación todavía no está escrito: en esas etapas, usar el archivo general y decir que falta la parte de fraude.
 
-Empezar completando `templates/problem-framing.md` con prevención de fraude.
+Empezar completando `templates/problem-framing.md` con prevención de fraude. Al cerrar, `templates/model-card.md` y `templates/checklist-validacion.md`.
 
 ## Reglas que no se negocian
 
@@ -39,6 +39,7 @@ Todas las de la skill `ml-practices`, y además:
 7. El modelo se compara siempre contra las reglas vigentes, con la misma tasa de alertas.
 8. Se registran score, versión, reglas y acción de toda decisión, también las bloqueadas.
 9. Los umbrales y la fricción aceptable los decide el dueño del riesgo de fraude.
+10. Se explora solo al azar, con topes aprobados y la propensión registrada para todo evento. Nadie elige a mano qué casos dejar pasar.
 
 ## Chequeos
 
@@ -48,6 +49,8 @@ Propios de fraude, en `checks/`:
 |---|---|
 | Madurez de las etiquetas | `python3 checks/label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`: curva de llegada, horizonte sugerido y madurez de las cohortes del train |
 | Métricas en el punto de operación | `python3 checks/fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`: recall, monto, FP por fraude y alertas por día, por período |
+| Features al momento del evento | `python3 checks/check_point_in_time.py --log log.csv --dataset muestra.csv --spec features.csv`: recalcula velocidad, novedad y riesgo desde el log y dice qué error explica cada diferencia |
+| Exploración | `python3 checks/check_exploration.py decisiones.csv --max-amount <tope> --max-daily-count <n>`: registro completo, topes y propensión coherente con lo que pasó |
 | Promoción | `python3 ml-foundations/checks/promotion.py cohorte.csv --champion <col> --challenger <col> --metric recall_at_alert_rate --alert-rate <tasa>` (o `--metric recall_at_fpr --fpr <tasa>`), nunca con AUC o KS como principal |
 | Leakage | `python3 ml-foundations/checks/check_leakage.py --features lista.txt --patterns checks/forbidden_columns.example.txt` (en un proyecto, con su `forbidden_columns.txt`) |
 

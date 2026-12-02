@@ -21,12 +21,15 @@ Aplican todas las reglas de `ml-foundations.mdc`. Además:
 - Siempre se compara contra las reglas vigentes, con la misma tasa de alertas.
 - Se registran score, versión, reglas y acción de toda decisión, también las bloqueadas.
 - Los umbrales los decide el dueño del riesgo de fraude.
+- La exploración de lo bloqueado es al azar, con topes aprobados y la propensión registrada para todo evento.
 
 ## Chequeos
 
 En `~/projects/margara-toolkit/domains/fraud/checks/`:
 - Madurez de etiquetas: `python3 label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`
 - Punto de operación: `python3 fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`
+- Features al momento del evento: `python3 check_point_in_time.py --log log.csv --dataset muestra.csv --spec features.csv`
+- Exploración: `python3 check_exploration.py decisiones.csv --max-amount <tope> --max-daily-count <n>`
 
 ## Leakage
 

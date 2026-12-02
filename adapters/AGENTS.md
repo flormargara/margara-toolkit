@@ -61,8 +61,9 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 
 - El horizonte sale de la curva de llegada de etiquetas: `domains/fraud/checks/label_maturity.py` en verde. Entre particiones hay un hueco igual al horizonte.
 - Una alerta sin confirmar no es un positivo; un evento bloqueado sin resultado queda sin target.
-- Las features que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento.
+- Las features que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento: `domains/fraud/checks/check_point_in_time.py` en verde.
 - La métrica que decide se mide en el punto de operación con `domains/fraud/checks/fraud_metrics.py`, contra las reglas vigentes y con la misma tasa de alertas. Nunca solo AUC-ROC.
 - Se registra toda decisión, también las bloqueadas; los umbrales los decide el dueño del riesgo de fraude.
+- Si se deja pasar una parte de lo bloqueado para medirlo, es al azar, con topes aprobados y la propensión registrada: `domains/fraud/checks/check_exploration.py`.
 - Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
-- Empezar por `domains/fraud/templates/problem-framing.md`.
+- Empezar por `domains/fraud/templates/problem-framing.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.
