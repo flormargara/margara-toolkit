@@ -4,7 +4,7 @@ Reglas específicas de fraude. Se usan junto con `ml-guardrails.md`, que tiene l
 
 - El horizonte del target sale de la curva de llegada de etiquetas por canal; `label_maturity.py` en verde antes de entrenar.
 - Entre particiones hay un hueco igual al horizonte. Un evento inmaduro no es legítimo.
-- No usar como positivo una alerta sin confirmar, ni como legítimo un evento bloqueado sin resultado.
+- No usar como positivo una alerta sin confirmar, ni como legítimo un evento bloqueado sin resultado o un reclamo sin cerrar; `check_label_sources.py` en verde.
 - No usar variables posteriores al evento: contracargos, reclamos, estado actual de la cuenta, resultado de la revisión ni bloqueos posteriores.
 - Las features de riesgo que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento. Las ventanas de velocidad no incluyen el evento actual. `check_point_in_time.py` en verde antes de entrenar.
 - Los scores y listas externas se usan en la versión vigente al momento del evento.

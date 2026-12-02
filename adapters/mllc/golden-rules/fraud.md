@@ -18,16 +18,16 @@ Acordar con el Data Scientist, y que él lo valide con prevención de fraude, y 
 - mecanismo: atestacion
 - estado: active
 
-Presentar el inventario de las reglas y revisiones que hoy bloquean, con su hit rate, su precisión y su dueño, y qué se registra de lo que bloquean (score, regla disparada, acción). Lo que no se registra se dice: limita la etiqueta y la evaluación. Ver `00-flujo.md`, "Etapa 0" y "Etapa 1".
+Presentar el inventario de las reglas y revisiones que hoy bloquean (`domains/fraud/templates/inventario-reglas.md`), con su hit rate, su precisión y su dueño, y qué se registra de lo que bloquean (score, regla disparada, acción). Lo que no se registra se dice: limita la etiqueta y la evaluación. Ver `00-flujo.md`, "Etapa 0" y "Etapa 1".
 
-## fr-fuentes-de-etiqueta (v1)
+## fr-fuentes-de-etiqueta (v2)
 
 - fuerza: bloqueante
 - etapa: observe
-- mecanismo: atestacion
+- mecanismo: check_determinista
 - estado: active
 
-Queda escrito qué fuente cuenta como positivo y con qué prioridad, qué pasa con las sospechas sin cierre y los indeterminados (con su volumen), la unidad del target y la regla de propagación. Las alertas del sistema vigente sin confirmar no son positivos. Ver `domains/fraud/knowledge/01-target-y-etiquetas.md`, "Componentes que hay que fijar por escrito".
+Queda escrito qué fuente cuenta como positivo y con qué prioridad, qué pasa con las sospechas sin cierre y los indeterminados (con su volumen), la unidad del target y la regla de propagación. Las alertas del sistema vigente sin confirmar no son positivos. Con eso acordado, correr `python3 check_label_sources.py <universo.csv> --confirmed <fuentes> --unconfirmed <fuentes> --legit <fuentes> --neutral <fuentes> --max-unconfirmed <proporcion> --blocked-col <col> --entity-col <col> --date-col <col> --propagation <event|since-first|entity>`. FAIL es `no_cumple`; si no se guarda la fuente de cada etiqueta, es `evidencia_insuficiente`. No pasar una fuente a otro grupo para que el chequeo pase. Ver `domains/fraud/knowledge/01-target-y-etiquetas.md`, "Componentes que hay que fijar por escrito".
 
 ## fr-madurez-de-etiqueta (v1)
 

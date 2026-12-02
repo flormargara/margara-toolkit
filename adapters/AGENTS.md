@@ -60,7 +60,7 @@ Además de ML y crédito, seguir `domains/collections/knowledge/`:
 Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowledge/00-flujo.md`, que indica para cada etapa el archivo general y el de fraude:
 
 - El horizonte sale de la curva de llegada de etiquetas: `domains/fraud/checks/label_maturity.py` en verde. Entre particiones hay un hueco igual al horizonte.
-- Una alerta sin confirmar no es un positivo; un evento bloqueado sin resultado queda sin target.
+- Una alerta sin confirmar no es un positivo; un evento bloqueado sin resultado queda sin target: `domains/fraud/checks/check_label_sources.py` en verde.
 - Las features que agregan etiquetas usan una demora y solo etiquetas ya conocidas al momento del evento: `domains/fraud/checks/check_point_in_time.py` en verde.
 - La métrica que decide se mide en el punto de operación con `domains/fraud/checks/fraud_metrics.py`, contra las reglas vigentes y con la misma tasa de alertas. Nunca solo AUC-ROC.
 - Se registra toda decisión, también las bloqueadas; los umbrales los decide el dueño del riesgo de fraude.
@@ -68,4 +68,4 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 - Monitoreo en tres velocidades (horas, días, etiquetas maduras), con cohortes comparadas a igual edad: `domains/fraud/knowledge/07-deriva-y-monitoreo.md`.
 - Normas por país, con fecha de revisión, y paridad de FPR: `domains/fraud/knowledge/08-regulacion-y-equidad.md`. La interpretación la valida legales.
 - Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
-- Empezar por `domains/fraud/templates/problem-framing.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.
+- Empezar por `domains/fraud/templates/problem-framing.md` e `inventario-reglas.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.
