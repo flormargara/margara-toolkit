@@ -236,14 +236,14 @@ La población de entrenamiento se compara con la de predicción (por ejemplo, co
 
 Si la acción guiada por el modelo cambia el resultado, el modelo se entrena y su discriminación se mide solo sobre el grupo de control. Ver `07-experimentacion.md`.
 
-## ml-regla-de-promocion (v1)
+## ml-regla-de-promocion (v2)
 
 - fuerza: bloqueante
 - etapa: deploy
 - mecanismo: atestacion
 - estado: active
 
-Un modelo reemplaza al vigente solo si mejora la métrica principal por un margen mínimo acordado o con un intervalo bootstrap de la diferencia que excluye cero, y no empeora la calibración. Una mejora mayor que cero no alcanza. La evidencia es la salida de `python3 promotion.py <cohorte.csv> --champion <col> --challenger <col> --recalibrated <col> --metric <auc|ks>` (la métrica principal de la spec; con `--secondary-tolerance` si la secundaria no puede empeorar) sobre una cohorte madura que ninguno usó para entrenar. Ver `06-monitoreo.md`.
+Un modelo reemplaza al vigente solo si mejora la métrica principal por un margen mínimo acordado o con un intervalo bootstrap de la diferencia que excluye cero, y no empeora la calibración. Una mejora mayor que cero no alcanza. Si el modelo actúa sobre una franja chica de un evento raro, la métrica principal es la del punto de operación, fijado en la spec antes de comparar, y hacen falta el margen y el intervalo a la vez. La evidencia es la salida de `python3 promotion.py <cohorte.csv> --champion <col> --challenger <col> --recalibrated <col> --metric <auc|ks|pr_auc|recall_at_alert_rate|recall_at_fpr>` (la métrica principal de la spec; con `--alert-rate` o `--fpr` si es un punto de operación, y con `--secondary-tolerance` si la secundaria no puede empeorar) sobre una cohorte madura que ninguno usó para entrenar. Ver `06-monitoreo.md`.
 
 ## ml-monitoreo-referido (v1)
 
