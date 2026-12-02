@@ -45,4 +45,4 @@ Dal Pozzolo et al. (IEEE TNNLS, 2018) muestran que conviene tratarlas por separa
 - El hueco entre cada par de particiones, en días.
 - Métricas por semana o mes de la validación y su tendencia.
 - Cantidad de positivos en cada partición y cuántos vienen de cada fuente de etiqueta.
-- Las métricas en el punto de operación (recall y monto detectado con una tasa de alertas fija), no solo AUC-ROC.
+- Las métricas en el punto de operación (recall y monto detectado con una tasa de alertas fija), no solo AUC-ROC (`05-metricas-y-umbrales.md`).
