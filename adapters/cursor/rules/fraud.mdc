@@ -30,6 +30,7 @@ Aplican todas las reglas de `ml-foundations.mdc`. Además:
 ## Chequeos
 
 En `~/projects/margara-toolkit/domains/fraud/checks/`:
+- Fuentes de etiqueta: `python3 check_label_sources.py universo.csv --confirmed <fuentes> --unconfirmed <fuentes> --legit <fuentes> --neutral <fuentes>`
 - Madurez de etiquetas: `python3 label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`
 - Punto de operación: `python3 fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`
 - Features al momento del evento: `python3 check_point_in_time.py --log log.csv --dataset muestra.csv --spec features.csv`

@@ -60,7 +60,7 @@ Criterio de trabajo de este dominio, que hay que acordar con el dueño del model
 
 - `label_maturity.py` en verde, con la madurez mínima acordada.
 - Volumen y tasa de positivos por cohorte y canal (`target_profile.py`). Un salto en la tasa suele ser un cambio en la carga de etiquetas, no en el fraude.
-- Composición de los positivos por fuente, y cuántos son sospechas sin cerrar.
+- `check_label_sources.py` en verde: composición de los positivos por fuente, cuántos están sin confirmar, ningún indeterminado como legítimo, lo bloqueado sin resultado sin target y la regla de propagación aplicada. Cada fuente se declara como confirmada, sin confirmar, legítima o neutra; esa declaración es la jerarquía acordada. El máximo de positivos sin confirmar (`--max-unconfirmed`) se acuerda con prevención: no hay un valor general.
 - Cantidad absoluta de positivos en cada partición. Con pocas decenas de fraudes en la validación, el recall en el punto de operación varía mucho: reportar su intervalo.
 
 ## Errores típicos

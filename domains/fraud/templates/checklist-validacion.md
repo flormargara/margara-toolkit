@@ -13,11 +13,12 @@ Marcar cada punto. Si un punto no aplica o no se cumple, dejarlo sin marcar y es
 - [ ] Costo de cada tipo de error y forma de medir el impacto definidos
 - [ ] Target elegido por la decisión que apoya
 - [ ] Tipo de fraude, punto de decisión, latencia, acciones por banda, capacidad de revisión y quién paga cada fraude acordados con prevención (`templates/problem-framing.md`)
-- [ ] Inventario de reglas vigentes con dueño, hit rate y precisión
+- [ ] Inventario de reglas vigentes con dueño, hit rate, precisión y aporte frente al modelo (`templates/inventario-reglas.md`)
 
 ## Etiquetas
 - [ ] Fuentes de etiqueta, jerarquía, unidad y propagación escritas
 - [ ] Alertas sin confirmar fuera de los positivos; friendly fraud e indeterminados con su volumen
+- [ ] `check_label_sources.py` en verde, con las fuentes y la propagación acordadas
 - [ ] `label_maturity.py` en verde; horizonte por canal tomado de la curva
 - [ ] Frontera con el impago acordada con el dueño del modelo de riesgo (si el producto da crédito)
 - [ ] Lo bloqueado sin resultado queda sin target; volumen y monto por zona (pasó, revisado, step-up, bloqueado)

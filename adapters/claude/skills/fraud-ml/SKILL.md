@@ -25,7 +25,7 @@ Seguir `references/00-flujo.md`, que indica para cada etapa el archivo general y
 
 Las normas tienen fecha de revisión y nivel de lectura: decirlos al citarlas, y no presentar una interpretación como definitiva sin legales.
 
-Empezar completando `templates/problem-framing.md` con prevención de fraude. Al cerrar, `templates/model-card.md` y `templates/checklist-validacion.md`.
+Empezar completando `templates/problem-framing.md` y `templates/inventario-reglas.md` con prevención de fraude. Al cerrar, `templates/model-card.md` y `templates/checklist-validacion.md`.
 
 ## Reglas que no se negocian
 
@@ -48,6 +48,7 @@ Propios de fraude, en `checks/`:
 
 | Chequeo | Uso |
 |---|---|
+| Fuentes de las etiquetas | `python3 checks/check_label_sources.py universo.csv --confirmed <fuentes> --unconfirmed <fuentes> --legit <fuentes> --neutral <fuentes>`: de dónde vienen los positivos, indeterminados marcados como legítimos, bloqueados con target y propagación |
 | Madurez de las etiquetas | `python3 checks/label_maturity.py eventos.csv --channel-col <canal> --extracted AAAA-MM-DD --train-until AAAA-MM-DD`: curva de llegada, horizonte sugerido y madurez de las cohortes del train |
 | Métricas en el punto de operación | `python3 checks/fraud_metrics.py val.csv --reference test.csv --alert-rate 0.001 --amount-col <monto> --review-capacity <n>`: recall, monto, FP por fraude y alertas por día, por período |
 | Features al momento del evento | `python3 checks/check_point_in_time.py --log log.csv --dataset muestra.csv --spec features.csv`: recalcula velocidad, novedad y riesgo desde el log y dice qué error explica cada diferencia |

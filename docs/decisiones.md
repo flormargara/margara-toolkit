@@ -16,6 +16,18 @@ Registro breve de por qué el toolkit es como es. Una entrada por decisión, la 
 
 **Sin catálogo para ai-mllc:** sus etapas son las de un modelo de ML y están fijas en el núcleo. Las reglas de `agents` se pasan a ese formato cuando las etapas sean configurables.
 
+## 2026-12-02 — Fuentes de etiqueta e inventario de reglas en fraude
+
+**Decisión:** sumar `check_label_sources.py` y `templates/inventario-reglas.md` a `fraud`. Con esto se cierra el plan inicial del dominio.
+
+**Las fuentes se declaran en cuatro grupos:** confirmada, sin confirmar, legítima y neutra. Una lista única de fuentes permitidas no alcanza para detectar el error inverso, un reclamo sin cerrar marcado como legítimo. Una fuente sin declarar hace fallar tanto a un positivo como a un legítimo, así un código nuevo no entra en silencio.
+
+**Sin máximo por defecto para los positivos sin confirmar:** depende del canal y de cuánto se investiga. Se informa siempre y solo falla si el proyecto fijó un número.
+
+**Regla de ai-mllc:** `fr-fuentes-de-etiqueta` pasa a v2, porque cambia el mecanismo de atestación a chequeo.
+
+**Qué sigue:** no sumar más contenido hasta tener un caso real. Los chequeos se probaron solo con datos sintéticos.
+
 ## 2026-12-02 — Regulación y equidad en fraude
 
 **Decisión:** sumar `08-regulacion-y-equidad.md` a `fraud`, con Argentina, Brasil, México y Colombia, y la paridad de FPR.

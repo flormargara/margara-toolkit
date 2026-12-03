@@ -30,6 +30,7 @@ Completar y aprobar con prevención de fraude antes de construir el universo. Ve
 - Tratamiento del friendly fraud:
 - Indeterminados y su volumen:
 - Frontera con el impago (si el producto da crédito), acordada con el dueño del modelo de riesgo:
+- Máximo de positivos sin confirmar (`check_label_sources.py`):
 - Madurez mínima y horizonte por canal (`label_maturity.py`):
 
 ## Acciones por banda
@@ -49,7 +50,7 @@ Completar y aprobar con prevención de fraude antes de construir el universo. Ve
 - Fricción aceptable (clientes buenos afectados por fraude evitado):
 
 ## Reglas vigentes
-- Inventario de reglas y revisiones que deciden hoy (hit rate, precisión, dueño):
+- Inventario de reglas y revisiones que deciden hoy (enlace a `inventario-reglas.md` completo):
 - Qué se registra de lo bloqueado (score, reglas, acción):
 - El modelo convive con las reglas / las reemplaza / se evalúa contra ellas:
 

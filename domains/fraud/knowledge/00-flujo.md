@@ -10,7 +10,7 @@ No avanzar a la etapa siguiente sin cerrar el punto de control de la actual.
 |---|---|---|---|---|
 | 0 | Trazabilidad | La cadena evento → score → reglas → acción → revisión → etiqueta se puede reconstruir, también para lo bloqueado | `ml-foundations/knowledge/08-trazabilidad.md` | Abajo |
 | 1 | Problem framing | Tipo de fraude, punto de decisión y latencia, acciones, capacidad de revisión, quién paga, reglas vigentes; `templates/problem-framing.md` aprobado con prevención de fraude | `ml-foundations/knowledge/00-flujo.md` | Abajo |
-| 2 | Target y etiquetas | Fuentes de etiqueta, unidad y propagación; `label_maturity.py` en verde y horizonte justificado con la curva | — | `01-target-y-etiquetas.md` |
+| 2 | Target y etiquetas | Fuentes de etiqueta, unidad y propagación; `check_label_sources.py` y `label_maturity.py` en verde y horizonte justificado con la curva | — | `01-target-y-etiquetas.md` |
 | 3 | Universo y particiones | Hueco de madurez entre train y test, partición por entidad y por campaña; `check_universe.py` en verde | `ml-foundations/knowledge/01-universo-particiones.md` | `02-particiones-y-validacion.md` |
 | 4 | Leakage | Variables con fecha de disponibilidad; features de riesgo con demora; `check_leakage.py` en verde con la lista de fraude | `ml-foundations/knowledge/02-leakage.md` | `03-leakage.md` |
 | 5 | Features | Velocidad, novedad, dispositivo y grafo calculados point-in-time, con paridad entre producción y entrenamiento; `check_point_in_time.py` en verde | `ml-foundations/knowledge/03-features.md` | `04-features.md` |
@@ -54,7 +54,7 @@ Además del problem framing general, responder por escrito (`templates/problem-f
 - **Capacidad de revisión.** Cuántas alertas por día puede revisar el equipo de prevención. Esa capacidad fija el punto de operación del modelo, no al revés.
 - **Quién paga cada fraude.** El cliente, la entidad emisora, la receptora, el comercio o la red. Define la matriz de costos y depende del canal y de la regulación.
 - **Fuentes de etiqueta y su demora.** Qué cuenta como fraude, quién lo marca y cuántos días tarda en conocerse (`01-target-y-etiquetas.md`).
-- **Reglas vigentes.** Qué reglas y revisiones bloquean hoy, con su hit rate y su precisión, y qué se registra de lo que bloquean. Son el baseline y la fuente del sesgo de selección.
+- **Reglas vigentes.** Qué reglas y revisiones bloquean hoy, con su hit rate y su precisión, y qué se registra de lo que bloquean. Son el baseline y la fuente del sesgo de selección. Relevarlas con `templates/inventario-reglas.md`.
 - **Fricción aceptable.** Cuántos clientes buenos se puede bloquear o molestar por cada fraude evitado. Es una decisión del dueño del riesgo de fraude, no de Data Science.
 
 ## Diferencias con crédito y cobranzas

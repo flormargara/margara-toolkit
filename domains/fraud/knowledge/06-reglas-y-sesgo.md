@@ -36,7 +36,7 @@ Separar el universo en zonas antes de armar el target y reportar el volumen y el
 
 ### Inventario y retiro
 
-Por cada regla: dueño, fecha de alta, lógica, hit rate, precisión, monto detectado y solapamiento con el modelo y con otras reglas.
+La plantilla es `templates/inventario-reglas.md`. Por cada regla: dueño, fecha de alta, lógica, hit rate, precisión, monto detectado y solapamiento con el modelo y con otras reglas.
 
 - La medida que importa es la **incremental**: qué fraude detecta esta regla que no detectan el modelo ni las demás, y a cuántos clientes buenos molesta para eso.
 - La precisión de una regla que bloquea no se puede medir con lo que bloqueó, salvo con confirmaciones o exploración.

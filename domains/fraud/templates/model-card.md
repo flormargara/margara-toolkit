@@ -43,6 +43,7 @@
 - Regla de propagación:
 - Friendly fraud e indeterminados (tratamiento y volumen):
 - Frontera con el impago (si el producto da crédito):
+- Veredicto de `check_label_sources.py` y proporción de positivos sin confirmar:
 - Veredicto de `label_maturity.py` y horizonte por canal:
 
 ### Qué se sabe de cada evento
@@ -161,7 +162,7 @@ Capacidad de revisión y qué pasa con las alertas que la superan:
 ### Convivencia con las reglas
 - El modelo corre antes / después de las reglas:
 - Reglas duras que no se exploran ni se reemplazan:
-- Reglas que el modelo reemplaza y plan de retiro:
+- Reglas que el modelo reemplaza y plan de retiro (enlace al inventario de reglas):
 - Qué se registra de toda decisión:
 
 ## 8. Limitaciones y riesgos
