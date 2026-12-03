@@ -2,6 +2,20 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-03 — Dominio de agentes (ADLC)
+
+**Decisión:** sumar `agents`, con el flujo, evals, permisos y ataques, dos plantillas, `compare_evals.py` y la skill `agents-adlc`.
+
+**De dónde sale:** de un ciclo completo sobre un agente real que lee documentos: criterio, casos, línea base, dos correcciones y nueva medición. Es un solo caso, así que las prácticas pueden cambiar con el segundo. Diseño, despliegue y monitoreo quedan nombrados y sin escribir hasta tener uno que los pruebe.
+
+**`compare_evals.py` no corre la eval:** cada proyecto tiene su cliente, sus casos y su forma de calificar. El chequeo recibe dos CSV con el resultado ya calificado, y así sirve con cualquier modelo o herramienta.
+
+**La unidad es el caso:** las repeticiones de un caso no son independientes. Contarlas como observaciones sueltas haría parecer segura una diferencia que viene de dos o tres casos.
+
+**Lo grave no depende de una prueba estadística:** un error grave o un caso que pasó de 3/3 a 0/3 hace fallar aunque el promedio mejore. La prueba de permutación solo cubre el empeoramiento repartido en muchos casos.
+
+**Sin catálogo para ai-mllc:** sus etapas son las de un modelo de ML y están fijas en el núcleo. Las reglas de `agents` se pasan a ese formato cuando las etapas sean configurables.
+
 ## 2026-12-02 — Fuentes de etiqueta e inventario de reglas en fraude
 
 **Decisión:** sumar `check_label_sources.py` y `templates/inventario-reglas.md` a `fraud`. Con esto se cierra el plan inicial del dominio.
