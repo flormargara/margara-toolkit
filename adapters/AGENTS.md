@@ -69,3 +69,13 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 - Normas por país, con fecha de revisión, y paridad de FPR: `domains/fraud/knowledge/08-regulacion-y-equidad.md`. La interpretación la valida legales.
 - Lista de leakage de fraude: `domains/fraud/checks/forbidden_columns.example.txt`.
 - Empezar por `domains/fraud/templates/problem-framing.md` e `inventario-reglas.md`; cerrar con `model-card.md` y `checklist-validacion.md` de la misma carpeta.
+
+## Agentes (ADLC)
+
+Para construir, medir o cambiar un agente o una llamada a un LLM. No necesita las secciones de ML. Seguir `domains/agents/knowledge/00-flujo.md`:
+
+- La opción más simple que resuelve la tarea; lo que tiene que ser reproducible lo decide código o una persona.
+- Criterio de éxito y línea base antes de construir o cambiar: `domains/agents/templates/criterio-eval.md`.
+- El error silencioso (equivocarse sin que nada lo frene) se mide aparte y no se compensa con el promedio.
+- Todo cambio de prompt, modelo, herramienta o cliente se compara con la versión anterior: `domains/agents/checks/compare_evals.py` en verde.
+- Los permisos se comprueban pidiéndole al agente lo prohibido: `domains/agents/knowledge/02-permisos-y-ataques.md`.

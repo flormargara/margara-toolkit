@@ -63,12 +63,15 @@ docs/           decisiones y su porqué
 | fraud | `templates/model-card.md`, `templates/checklist-validacion.md` | Ficha del modelo y checklist, con todos los puntos genéricos más los de fraude | Al cerrar un modelo de fraude |
 | fraud | `templates/inventario-reglas.md` | Una fila por regla vigente: dueño, acción, precisión, aporte frente al modelo y decisión | Al relevar las reglas y en cada revisión |
 | fraud | `templates/problem-framing.md` | Problem framing para acordar con prevención de fraude | Al empezar un modelo de fraude |
+| agents | `knowledge/` | Ciclo de vida de agentes (ADLC): si hace falta un agente y qué no decide, evals (criterio, error silencioso, desarrollo y reserva, comparación de versiones), permisos y ataques. Faltan diseño, despliegue y monitoreo | Al construir, medir o cambiar un agente o una llamada a un LLM |
+| agents | `checks/compare_evals.py` | Compara dos corridas de una eval sobre los mismos casos: errores graves, casos rotos o faltantes y empeoramiento del promedio contra el azar | Antes de cambiar un prompt, un modelo o una herramienta |
+| agents | `templates/ficha-agente.md`, `templates/criterio-eval.md` | Ficha del agente y criterio de éxito de su eval | Al definir el agente y antes de la primera corrida |
 | shared | `knowledge/agent-workflow.md` | Memoria del proyecto en archivos, criterios de cierre, revisión en dos niveles, diagnóstico con cadena de evidencia, cómo escribir skills, `AGENTS.md` para librerías, seguridad y revisión adversarial de skills |
 | toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento | En cualquier proyecto con agentes |
 
-Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. `fraud` se apoya solo en `ml-foundations`. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
+Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. `fraud` se apoya solo en `ml-foundations`. `agents` es independiente: usa solo `shared/`. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
 
-Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml`, `collections-ml` y `fraud-ml`. Todas apuntan con enlaces simbólicos al contenido de `domains/` y `shared/`, así cada archivo existe una sola vez.
+Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml`, `collections-ml`, `fraud-ml` y `agents-adlc`. Todas apuntan con enlaces simbólicos al contenido de `domains/` y `shared/`, así cada archivo existe una sola vez.
 
 ## Instalación
 
