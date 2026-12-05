@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo de vida ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference to check before closing each stage
+   IDEA an engineering datasheet: one route of stations, each with its spec sheet underneath
+   PICTURE the ai-mllc route, nine stations in four phase zones, a stacked bar of golden rules per domain on each
+   COLOUR white ground, black ink, cobalt title strip; one colour per toolkit domain
+   TYPE Space Grotesk for titles and figures, Inter for text, JetBrains Mono for scripts and ids
+   LAYOUT strip with title, toggles and figures; full-width route; below, rules on the left and the stage's tools on the right; on a phone the route scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0f1115,#e9ecf5);--mute:light-dark(#5b6170,#9aa1b5);--line:light-dark(#d9dce4,#262c40);--zone:light-dark(#eef2ff,#121833);--cob:#1240e0;--card:light-dark(#ffffff,#0e1222);--ml:light-dark(#2a2f3a,#d7dbe6);--cr:light-dark(#0a7fc0,#4cb8f0);--fr:light-dark(#d1335f,#ff7395);--co:light-dark(#4f8f12,#a6dc5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+code,.mono{font-family:"JetBrains Mono",Menlo,monospace;font-size:.88em}
+code{background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.strip{background:var(--cob);color:#fff;padding-top:28px;padding-bottom:24px}
+.strip .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:end}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:#dfe6ff;max-width:60ch}
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:1.5px solid #ffffff66;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.tg .sw{width:34px;height:20px;border-radius:999px;background:#ffffff33;position:relative;transition:background .2s}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg[aria-pressed=true]{background:#fff;color:#0f1115;border-color:#fff}
+.tg[aria-pressed=true] .sw{background:var(--c)}
+.tg[aria-pressed=true] .sw::after{transform:translateX(14px)}
+.tg.base{cursor:default;opacity:.9}
+.tg:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff55}
+.fig1{padding:12px 12px 0 0}
+.fig1 .num{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05}
+.fig1 span{display:block;font-size:13px;color:#dfe6ff}
+.cmd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:#dfe6ff}
+.cmd code{background:#ffffff1f;color:#fff;padding:4px 8px}
+.copy{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #ffffff77;background:transparent;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.route{max-width:1320px;margin:0 auto;padding-top:26px}
+.scroll{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.track{display:grid;grid-template-columns:repeat(9,minmax(118px,1fr));gap:0;min-width:1060px;position:relative}
+.zone{grid-row:1;font:600 14px "Space Grotesk",sans-serif;padding:0 10px 8px;border-bottom:3px solid var(--z);color:var(--z)}
+.st{grid-row:2;scroll-snap-align:start;position:relative;text-align:left;background:none;border:0;padding:16px 10px 12px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:0 0 10px 10px}
+.st::before{content:"";position:absolute;top:-8px;left:10px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--z)}
+.st:hover{background:var(--zone)}
+.st[aria-current=true]{background:var(--zone)}
+.st[aria-current=true]::before{background:var(--z)}
+.st .k{font-size:12.5px;color:var(--mute)}
+.st b{font:600 15px/1.2 "Space Grotesk",sans-serif;overflow-wrap:break-word;hyphens:auto}
+.st .n{font:700 30px/1 "Space Grotesk",sans-serif;margin-top:auto}
+.st .n small{font:500 12.5px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.bar{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.st .t{font-size:12.5px;color:var(--mute)}
+.main{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;padding-top:28px;padding-bottom:56px}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+.info{color:var(--mute);margin:0 0 18px;max-width:65ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.chip{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input{flex:1 1 200px;min-height:40px;font:16px Inter,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.rule{border-top:1px solid var(--line)}
+.rule summary{list-style:none;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:13px 4px;cursor:pointer}
+.rule summary::-webkit-details-marker{display:none}
+.rule .dot{width:12px;height:12px;border-radius:3px;align-self:center}
+.rule .id{font:500 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.rule .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.blq{border-color:var(--ink);color:var(--ink);font-weight:600}
+.tag.det{background:var(--zone);color:var(--ink)}
+.rule .stg{grid-column:2;font-size:13px;color:var(--mute)}
+.rule .body{padding:0 4px 16px 30px;max-width:78ch}
+.rule .body p{margin:0 0 8px}
+.rule[open] summary .id{font-weight:600}
+.empty{padding:20px 0;color:var(--mute);border-top:1px solid var(--line)}
+aside h3{font-size:18px;margin:22px 0 8px;letter-spacing:-.01em}
+aside h3:first-child{margin-top:0}
+.tool{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.tool .dot{width:10px;height:10px;border-radius:50%;margin-top:7px}
+.tool .nm{font:500 14.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.tool p{grid-column:2;margin:0;font-size:14px;color:var(--mute)}
+.none{font-size:14px;color:var(--mute);margin:0}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--cob);padding-left:10px;margin:14px 0 0}
+@media(max-width:900px){.strip .in{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(9,150px);min-width:0}.rule summary{grid-template-columns:14px minmax(0,1fr)}.rule .meta{grid-column:2;justify-content:flex-start}.rule .body{padding-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="strip pad">
+  <div class="in">
+    <div>
+      <h1>Golden rules del ciclo de vida de ML, etapa por etapa</h1>
+      <p class="lead">Qué evalúa ai-mllc al cerrar cada etapa y qué chequeos, plantillas y conocimiento del margara-toolkit la respaldan. Prendé los dominios que usa tu proyecto.</p>
+      <div class="toggles" id="toggles"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+    <div class="cmd"><span>Catálogo del proyecto:</span><code id="cmd"></code><button class="copy" id="copy" type="button">Copiar</button><span id="skill"></span></div>
+  </div>
+</header>
+<section class="route pad" aria-label="Etapas">
+  <div class="scroll"><div class="track" id="track"></div></div>
+</section>
+<main class="main pad">
+  <section>
+    <h2 id="stTitle"></h2>
+    <p class="info" id="stInfo"></p>
+    <div class="filters" id="filters">
+      <button class="chip" data-f="blq" aria-pressed="false" type="button">Solo bloqueantes</button>
+      <button class="chip" data-m="check_determinista" aria-pressed="false" type="button">Chequeo determinista</button>
+      <button class="chip" data-m="atestacion" aria-pressed="false" type="button">Atestación</button>
+      <button class="chip" data-m="discusion" aria-pressed="false" type="button">Discusión</button>
+      <input id="q" type="search" placeholder="Buscar en las reglas" aria-label="Buscar en las reglas">
+    </div>
+    <div id="rules"></div>
+  </section>
+  <aside id="side"></aside>
+</main>
+<script>
+{
+const D = /*DATA*/null;
+const KEYS = ["ml", "cr", "fr", "co"];
+const LABEL = {ml: "ml-foundations", cr: "Riesgo de crédito", fr: "Fraude", co: "Cobranzas"};
+const FILE = {ml: "ml-foundations", cr: "credit-scoring", fr: "fraud", co: "collections"};
+const SKILL = {ml: "ml-practices", cr: "credit-scoring-ml", fr: "fraud-ml", co: "collections-ml"};
+const MEC = {check_determinista: "chequeo", atestacion: "atestación", discusion: "discusión"};
+const col = k => `var(--${k})`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("");
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("ciclo-mllc") || "{}"); } catch (e) {}
+const on = {ml: true, cr: saved.cr ?? true, fr: saved.fr ?? false, co: saved.co ?? false};
+const flt = {blq: false, mec: new Set(), q: ""};
+const stageIds = D.stages.map(s => s.id);
+let cur = stageIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : "observe";
+
+const active = () => KEYS.filter(k => on[k]);
+const phaseOf = id => D.phases.find(p => p.stages.includes(id));
+const rulesFor = st => D.rules.filter(r => on[r.dom] && (!st || r.etapa === st));
+const checksFor = id => active().flatMap(k => (D.checks[k][id] || []).map(n => ({k, n})));
+
+function save() { try { localStorage.setItem("ciclo-mllc", JSON.stringify({cr: on.cr, fr: on.fr, co: on.co})); } catch (e) {} }
+
+function toggles() {
+  document.getElementById("toggles").innerHTML = KEYS.map(k => `<button class="tg${k === "ml" ? " base" : ""}" type="button" data-k="${k}" aria-pressed="${on[k]}" style="--c:${col(k)}"${k === "ml" ? ' aria-disabled="true" title="Base de todos los dominios"' : ""}><span class="sw"></span>${LABEL[k]}</button>`).join("");
+}
+
+function header() {
+  const rs = rulesFor(null), a = active();
+  const nChecks = new Set(a.flatMap(k => Object.values(D.checks[k]).flat().map(n => k + n.split(" ")[0]))).size;
+  const figs = [[rs.length, "golden rules"], [rs.filter(r => r.fuerza === "bloqueante").length, "bloqueantes"], [rs.filter(r => r.mecanismo === "check_determinista").length, "con chequeo determinista"], [nChecks, "chequeos del toolkit"]];
+  document.getElementById("figs").innerHTML = figs.map(([n, t]) => `<div class="fig1"><div class="num">${n}</div><span>${t}</span></div>`).join("");
+  document.getElementById("cmd").textContent = `compose.py ${a.map(k => FILE[k]).join(" ")}`;
+  const skills = on.co ? ["co"] : a.filter(k => k !== "ml");
+  document.getElementById("skill").innerHTML = `Skill de soporte: ${(skills.length ? skills : ["ml"]).map(k => `<code>${SKILL[k]}</code>`).join(" + ")}`;
+}
+
+function track() {
+  const ph = D.phases.map(p => {
+    const i = stageIds.indexOf(p.stages[0]) + 1;
+    return `<div class="zone" style="grid-column:${i} / span ${p.stages.length};--z:${p.color}">${esc(p.nombre)}</div>`;
+  }).join("");
+  const max = Math.max(...D.stages.map(s => rulesFor(s.etapa || "-").length), 1);
+  const st = D.stages.map((s, i) => {
+    const rs = s.etapa ? rulesFor(s.etapa) : [];
+    const segs = active().map(k => { const n = rs.filter(r => r.dom === k).length; return n ? `<i style="width:${n / max * 100}%;background:${col(k)}" title="${LABEL[k]}: ${n}"></i>` : ""; }).join("");
+    const ch = checksFor(s.id).length;
+    return `<button class="st" type="button" data-s="${s.id}" aria-current="${s.id === cur}" style="grid-column:${i + 1};--z:${phaseOf(s.id).color}">
+      <span class="k">${esc(s.sub)}</span><b>${esc(s.titulo)}</b>
+      <span class="n">${s.etapa ? rs.length : "–"}<small>${s.etapa ? "reglas" : "sin reglas"}</small></span>
+      <span class="bar">${segs}</span><span class="t">${ch} chequeo${ch === 1 ? "" : "s"}</span></button>`;
+  }).join("");
+  document.getElementById("track").innerHTML = ph + st;
+}
+
+function rules() {
+  const s = D.stages.find(x => x.id === cur);
+  document.getElementById("stTitle").textContent = `${s.titulo} · ${s.sub}`;
+  document.getElementById("stInfo").textContent = s.info;
+  const q = flt.q.trim().toLowerCase();
+  const rs = (s.etapa ? rulesFor(s.etapa) : []).filter(r =>
+    (!flt.blq || r.fuerza === "bloqueante") && (!flt.mec.size || flt.mec.has(r.mecanismo)) &&
+    (!q || (r.id + " " + r.texto).toLowerCase().includes(q)));
+  const el = document.getElementById("rules");
+  if (!s.etapa) { el.innerHTML = `<p class="empty">Esta etapa no tiene golden rules: ${s.id === "discovery" ? "el discovery es opcional y no cierra con reglas." : "ai-mllc termina antes; acá trabajan los chequeos y el conocimiento del toolkit."}</p>`; return; }
+  el.innerHTML = rs.length ? rs.map(r => `<details class="rule">
+    <summary><span class="dot" style="background:${col(r.dom)}" title="${LABEL[r.dom]}"></span><span class="id">${esc(r.id)}</span>
+      <span class="meta"><span class="tag${r.fuerza === "bloqueante" ? " blq" : ""}">${esc(r.fuerza)}</span><span class="tag${r.mecanismo === "check_determinista" ? " det" : ""}">${esc(MEC[r.mecanismo] || r.mecanismo)}</span>${r.estado !== "active" ? `<span class="tag">${esc(r.estado)}</span>` : ""}</span>
+      <span class="stg">${LABEL[r.dom]} · v${r.v}</span></summary>
+    <div class="body">${md(r.texto)}</div></details>`).join("") : `<p class="empty">Ninguna regla de esta etapa cumple los filtros.</p>`;
+}
+
+function side() {
+  const a = active(), d = (k, n) => D.desc[`${k}:${n}`] || D.desc[`cr:${n}`] || D.desc[`ml:${n}`] || "";
+  const list = (items, mono) => items.length ? items.map(({k, n, p}) => `<div class="tool"><span class="dot" style="background:${col(k)}"></span><span class="nm"${mono ? "" : ' style="font-family:Inter,sans-serif"'}>${esc(n)}</span>${p ? `<p>${esc(p)}</p>` : ""}</div>`).join("") : `<p class="none">Nada propio en esta etapa.</p>`;
+  const checks = checksFor(cur).map(({k, n}) => { const base = n.split(" ")[0]; return {k, n: base === "forbidden_columns" ? "forbidden_columns.txt" : base + ".py" + (n.includes("·") ? " --where control" : ""), p: d(k, base)}; });
+  const tpls = a.flatMap(k => [...(D.templates[k][cur] || []), ...(cur === "deploy" ? D.docTemplates[k] : [])].map(n => ({k, n: `${FILE[k]}/templates/${n}.md`, p: D.desc[`${k}:${n}`] || ""})));
+  const know = a.flatMap(k => (D.knowledge[k][cur] || []).map(n => ({k, n: `${FILE[k]}/knowledge/${n}.md`})));
+  const both = on.cr && on.fr ? `<p class="note">Fraude se apoya solo en ml-foundations. Con crédito y fraude prendidos, los dos catálogos se combinan a mano: el toolkit no los compone juntos.</p>` : "";
+  document.getElementById("side").innerHTML = `<h3>Chequeos</h3>${list(checks, true)}<h3>Plantillas</h3>${list(tpls, true)}<h3>Conocimiento</h3>${list(know, true)}${both}`;
+}
+
+function render() { toggles(); header(); track(); rules(); side(); }
+
+document.getElementById("toggles").addEventListener("click", e => {
+  const b = e.target.closest(".tg"); if (!b || b.dataset.k === "ml") return;
+  const k = b.dataset.k; on[k] = !on[k];
+  if (k === "co" && on.co) on.cr = true;
+  if (k === "cr" && !on.cr) on.co = false;
+  save(); render();
+});
+document.getElementById("track").addEventListener("click", e => {
+  const b = e.target.closest(".st"); if (!b) return;
+  cur = b.dataset.s; history.replaceState(null, "", "#" + cur); track(); rules(); side();
+});
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.f) flt.blq = !flt.blq;
+  else flt.mec.has(b.dataset.m) ? flt.mec.delete(b.dataset.m) : flt.mec.add(b.dataset.m);
+  b.setAttribute("aria-pressed", b.dataset.f ? flt.blq : flt.mec.has(b.dataset.m));
+  rules();
+});
+document.getElementById("q").addEventListener("input", e => { flt.q = e.target.value; rules(); });
+document.getElementById("copy").addEventListener("click", async e => {
+  const t = `python3 ~/projects/margara-toolkit/adapters/mllc/${document.getElementById("cmd").textContent} --out .claude/mllc-golden-rules.md`;
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Copiado"; } catch (err) { e.target.textContent = "No se pudo copiar"; }
+  setTimeout(() => { e.target.textContent = "Copiar"; }, 1600);
+});
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (stageIds.includes(h)) { cur = h; track(); rules(); side(); } });
+render();
+}
+</script>
+</body>
+</html>
