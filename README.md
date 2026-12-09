@@ -66,6 +66,7 @@ docs/           decisiones y su porqué
 | agents | `knowledge/` | Ciclo de vida de agentes (ADLC): si hace falta un agente y qué no decide, evals (criterio, error silencioso, desarrollo y reserva, comparación de versiones), permisos y ataques. Faltan diseño, despliegue y monitoreo | Al construir, medir o cambiar un agente o una llamada a un LLM |
 | agents | `checks/compare_evals.py` | Compara dos corridas de una eval sobre los mismos casos: errores graves, casos rotos o faltantes y empeoramiento del promedio contra el azar | Antes de cambiar un prompt, un modelo o una herramienta |
 | agents | `templates/ficha-agente.md`, `templates/criterio-eval.md` | Ficha del agente y criterio de éxito de su eval | Al definir el agente y antes de la primera corrida |
+| agents | `adapters/claude/rules/agents-guardrails.md`, `adapters/cursor/rules/agents.mdc` | Reglas de agentes para dejar en el proyecto, en Claude Code y en Cursor | En cualquier proyecto con agentes o llamadas a un LLM |
 | shared | `knowledge/agent-workflow.md` | Memoria del proyecto en archivos, criterios de cierre, revisión en dos niveles, diagnóstico con cadena de evidencia, cómo escribir skills, `AGENTS.md` para librerías, seguridad y revisión adversarial de skills |
 | toolkit | `scripts/diagramas_mllc.py` | Diagramas del ciclo de ai-mllc con las piezas del toolkit por etapa: PNG por variante (ML, crédito, fraude, cobranzas) en `docs/img/` y la página interactiva `docs/ciclo-mllc.html`, con las golden rules desplegables y los dominios que se prenden y apagan | Después de cambiar un catálogo de golden rules, un chequeo o una plantilla |
 | toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento | En cualquier proyecto con agentes |
@@ -96,8 +97,8 @@ Cada chequeo tiene al menos un caso que pasa y uno que falla, con datos sintéti
 
 ## Uso en un proyecto
 
-- **Claude Code:** las skills quedan disponibles en todos los proyectos tras instalarlas. Las reglas de `adapters/claude/rules/` se copian a `.claude/rules/` del proyecto: `ml-guardrails.md` en cualquier proyecto de ML, y además `credit-scoring-guardrails.md` en uno de crédito o `fraud-guardrails.md` en uno de fraude.
-- **Cursor:** copiar a `.cursor/rules/` del proyecto `ml-foundations.mdc` y, si es de crédito, también `credit-scoring.mdc`; si es de fraude, `fraud.mdc`.
+- **Claude Code:** las skills quedan disponibles en todos los proyectos tras instalarlas. Las reglas de `adapters/claude/rules/` se copian a `.claude/rules/` del proyecto: `ml-guardrails.md` en cualquier proyecto de ML, y además `credit-scoring-guardrails.md` en uno de crédito o `fraud-guardrails.md` en uno de fraude. En un proyecto con agentes o llamadas a un LLM, `agents-guardrails.md` (no necesita la de ML).
+- **Cursor:** copiar a `.cursor/rules/` del proyecto `ml-foundations.mdc` y, si es de crédito, también `credit-scoring.mdc`; si es de fraude, `fraud.mdc`. En un proyecto con agentes, `agents.mdc`.
 - **Otras herramientas:** apuntar a `adapters/AGENTS.md` o copiarlo como `AGENTS.md` del proyecto.
 - **ai-mllc:** generar el catálogo de golden rules con `python3 adapters/mllc/compose.py ml-foundations --out <carpeta de configuración>/mllc-golden-rules.md` (ver `adapters/mllc/README.md`).
 

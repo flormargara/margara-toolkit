@@ -2,6 +2,14 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-05 — Reglas de agentes para Claude Code y Cursor
+
+**Decisión:** sumar `adapters/claude/rules/agents-guardrails.md` y `adapters/cursor/rules/agents.mdc`, como tienen los demás dominios.
+
+**Por qué:** `agents` llegaba solo por la skill y por `AGENTS.md`. La skill se carga cuando la tarea la pide; la regla queda en el proyecto y se aplica aunque no se pida. Las reglas resumen lo que ya está en `domains/agents/knowledge/`, sin sumar práctica nueva.
+
+**No dependen de las de ML:** un proyecto con agentes no tiene por qué tener un modelo. Diseño y despliegue siguen sin escribir; la regla dice que se resuelven con el responsable.
+
 ## 2026-12-03 — Dominio de agentes (ADLC)
 
 **Decisión:** sumar `agents`, con el flujo, evals, permisos y ataques, dos plantillas, `compare_evals.py` y la skill `agents-adlc`.
@@ -139,7 +147,7 @@ Registro breve de por qué el toolkit es como es. Una entrada por decisión, la 
 
 **Diferencia con el relevamiento:** proponía la `description` de las skills en inglés. Se descartó porque las del toolkit están en español, que es el idioma en que se piden las tareas; la regla quedó como "en el idioma en que se piden".
 
-**Pendiente de esa prioridad:** `check_inputs.py`, que se hace cuando un proyecto real tenga un contrato de tablas para probarlo.
+**Pendiente de esa prioridad:** `check_inputs.py`, que se hace cuando un proyecto real tenga un contrato de tablas para probarlo. Se sumó el 2026-11-27 (ver esa entrada).
 
 ## 2026-11-26 — Golden rules de crédito y cobranzas
 
