@@ -15,7 +15,7 @@ Cada etapa se cierra con una decisión explícita del responsable (`shared/knowl
 | Etapa | Qué se cierra | Dónde está |
 |---|---|---|
 | 1. `intake` | Qué tarea resuelve, si hace falta un agente y qué no puede hacer nunca | Este archivo y `templates/ficha-agente.md` |
-| 2. `context` | Fuentes, herramientas, permisos y casos reales | `templates/ficha-agente.md` |
+| 2. `context` | Fuentes, herramientas, permisos y casos reales (con un agente que ya existe, el discovery) | `templates/ficha-agente.md`, "Agente que ya existe" en este archivo |
 | 3. `evals` | Criterio de éxito, casos y línea base, **antes de construir o cambiar** | `01-evals.md`, `templates/criterio-eval.md` |
 | 4. `design` | Arquitectura, herramientas y puntos de control humano | Sin escribir |
 | 5. `build` | Versión elegida por sus resultados en las evals | `01-evals.md`, "Comparar dos versiones" |
@@ -24,7 +24,20 @@ Cada etapa se cierra con una decisión explícita del responsable (`shared/knowl
 
 Las etapas 4 y 7 se escriben cuando haya un caso real que las pruebe. Al llegar a una, decirlo y resolverla con el responsable, sin presentar un criterio improvisado como práctica del toolkit.
 
-Si el agente ya existe, empezar por la 3: la línea base dice qué conviene arreglar.
+Si el agente ya existe, hacer primero un discovery corto (abajo) y después medir la línea base: dice qué conviene arreglar.
+
+## Agente que ya existe
+
+Antes de la línea base, relevar qué hace hoy y cómo se usa. Sin eso, los casos salen de las hipótesis de quien arma la eval.
+
+- **Historia de commits del agente.** Cada arreglo es una falla real que ya pasó: sale un caso de cada una.
+- **Decisiones registradas** (ADR, notas de diseño) y **la pantalla o el punto donde se usa**: sugerencias, enlaces, qué ve el usuario de cada salida.
+- **Una entrevista con el responsable, con preguntas abiertas.** Las opciones cerradas empujan las hipótesis del que pregunta.
+- **Registro de uso.** Si no hay, los casos son sintéticos: decirlo en la ficha y anotar el registro de uso como requisito para el despliegue.
+- **Qué hace hoy y qué tiene que hacer.** La tarea puede cambiar en el discovery (por ejemplo, de explicar a proponer). La ficha los separa, y los casos de la tarea nueva se miden también sobre la versión actual: el nivel (flujo fijo o agente) lo decide la eval.
+- **Origen de los datos de prueba.** Una base "de demo" puede tener datos reales de personas. Revisarla antes de usarla como respuesta conocida, igual que cualquier material recibido (`shared/knowledge/agent-workflow.md`, "Recibir material de otra persona").
+
+Sale de un solo caso (un chat sobre datos de una aplicación): puede cambiar con el siguiente.
 
 ## ¿Hace falta un agente?
 
