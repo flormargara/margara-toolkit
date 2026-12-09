@@ -80,3 +80,5 @@ Para construir, medir o cambiar un agente o una llamada a un LLM. No necesita la
 - El error silencioso (equivocarse sin que nada lo frene) se mide aparte y no se compensa con el promedio.
 - Todo cambio de prompt, modelo, herramienta o cliente se compara con la versión anterior: `domains/agents/checks/compare_evals.py` en verde.
 - Los permisos se comprueban pidiéndole al agente lo prohibido: `domains/agents/knowledge/02-permisos-y-ataques.md`.
+- Diseño con candidatas y regla para elegir escrita antes de medir: `domains/agents/knowledge/03-diseno.md`.
+- Despliegue con puerta, registro de uso, señales y vuelta atrás: `domains/agents/knowledge/04-despliegue.md`.

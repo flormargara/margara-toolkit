@@ -17,4 +17,6 @@ Reglas para construir, medir o cambiar un agente o una llamada a un LLM. No depe
 - Datos sintéticos en los casos, sin identificadores que puedan ser de alguien.
 - Permisos mínimos: solo las herramientas y el alcance que la tarea usa, sin credenciales de más. Los permisos se comprueban pidiéndole al agente lo prohibido (prueba del señuelo); si no se pudo correr, cuenta como no cumplida. Si el código ejecuta operaciones que pide el modelo, también se prueba que rechace las que no están permitidas.
 - Todo lo que el agente lee y no escribimos puede traer instrucciones. Los ataques van en la eval como casos comunes, y el señuelo se busca en la respuesta cruda.
-- Las etapas `design` y `deploy` no tienen práctica escrita en el toolkit: resolverlas con el responsable, sin presentar un criterio improvisado como práctica.
+- En el diseño, lo que no depende de cuánto razone el modelo va en código y es común a todas las candidatas; las candidatas varían solo el nivel, y la regla para elegir se escribe antes de medir.
+- No se mergea una versión que no cumple el criterio. Una sola versión en producción, con registro de uso y la huella del prompt para saber si se midió.
+- El registro de uso puede tener datos personales: retención, acceso y protección los decide el responsable. Un caso que pasa a la eval se reescribe sintético.

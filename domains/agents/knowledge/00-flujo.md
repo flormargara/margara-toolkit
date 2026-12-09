@@ -17,12 +17,12 @@ Cada etapa se cierra con una decisión explícita del responsable (`shared/knowl
 | 1. `intake` | Qué tarea resuelve, si hace falta un agente y qué no puede hacer nunca | Este archivo y `templates/ficha-agente.md` |
 | 2. `context` | Fuentes, herramientas, permisos y casos reales (con un agente que ya existe, el discovery) | `templates/ficha-agente.md`, "Agente que ya existe" en este archivo |
 | 3. `evals` | Criterio de éxito, casos y línea base, **antes de construir o cambiar** | `01-evals.md`, `templates/criterio-eval.md` |
-| 4. `design` | Arquitectura, herramientas y puntos de control humano | Sin escribir |
+| 4. `design` | Candidatas, lo común en código, puntos de control humano y regla para elegir | `03-diseno.md`, `templates/diseno.md` |
 | 5. `build` | Versión elegida por sus resultados en las evals | `01-evals.md`, "Comparar dos versiones" |
 | 6. `harden` | Permisos mínimos comprobados y ataques resistidos | `02-permisos-y-ataques.md` |
-| 7. `deploy` | Salida gradual, trazas, alertas y vuelta atrás | Sin escribir |
+| 7. `deploy` | Puerta, registro de uso, señales, cuándo volver a medir y vuelta atrás | `04-despliegue.md`, `templates/despliegue.md` |
 
-Las etapas 4 y 7 se escriben cuando haya un caso real que las pruebe. Al llegar a una, decirlo y resolverla con el responsable, sin presentar un criterio improvisado como práctica del toolkit.
+Las etapas 4 y 7 salen de un solo caso. Lo que no cubren (salida gradual con tráfico real, alertas fuera de la aplicación) se resuelve con el responsable, sin presentar un criterio improvisado como práctica del toolkit.
 
 Si el agente ya existe, hacer primero un discovery corto (abajo) y después medir la línea base: dice qué conviene arreglar.
 

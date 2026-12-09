@@ -21,7 +21,8 @@ alwaysApply: false
 - Para confirmar un arreglo hace falta un caso de reserva que falle con la versión anterior.
 - Casos con datos sintéticos, incluidos los de no responder y los de ataque.
 - Permisos mínimos, comprobados pidiéndole al agente lo prohibido (prueba del señuelo).
-- Diseño y despliegue no tienen práctica escrita: resolverlos con el responsable.
+- Diseño: lo común va en código, las candidatas varían solo el nivel y la regla para elegir se escribe antes de medir.
+- Despliegue: no se mergea sin cumplir el criterio; una sola versión en producción, con registro de uso y huella del prompt.
 
 ## Chequeos
 
@@ -31,5 +32,5 @@ En `~/projects/margara-toolkit/domains/agents/checks/`:
 ## Referencias
 
 - Agentes: `~/projects/margara-toolkit/domains/agents/knowledge/` (00-flujo.md es el índice).
-- Plantillas: `~/projects/margara-toolkit/domains/agents/templates/` (`ficha-agente.md`, `criterio-eval.md`).
+- Plantillas: `~/projects/margara-toolkit/domains/agents/templates/` (`ficha-agente.md`, `criterio-eval.md`, `diseno.md`, `despliegue.md`).
 - Seguridad de skills y agentes: `~/projects/margara-toolkit/shared/knowledge/agent-workflow.md`.
