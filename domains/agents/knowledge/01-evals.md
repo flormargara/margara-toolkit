@@ -81,7 +81,7 @@ Ponerlos en el criterio con el responsable (`templates/criterio-eval.md`).
 
 ## Calificar
 
-- **Lo que no se puede decidir con reglas queda para revisar.** Una persona lo califica y escribe el motivo. Hasta que se revise no es ni correcto ni grave: no se compara.
+- **Lo que no se puede decidir con reglas queda para revisar.** Una persona lo califica y escribe el motivo. Hasta que se revise no es ni correcto ni grave: no se compara. `compare_evals.py` sale con 3 mientras quede una fila con `revisar` (`--revisar` cambia el nombre).
 - **El calificador no comparte código con el validador de producción.** Si lo comparten, un error del validador no se ve. Separarlos tampoco alcanza si siguen la misma idea: en el caso que originó esta regla, los dos perdían el signo de "baja 7,3".
 - **Todo patrón que busca algo prohibido se prueba contra su negación.** "No te recomiendo dejar" contiene "recomiendo dejar". En una medición, cinco graves eran eso.
 - **Leer cada grave antes de cambiar el prompt.** Puede ser de la calificación o del validador, no del modelo.
