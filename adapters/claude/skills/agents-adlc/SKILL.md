@@ -14,12 +14,12 @@ Seguir `references/00-flujo.md`. Al empezar una etapa, leer su archivo; no carga
 | Etapa | Leer |
 |---|---|
 | Si hace falta un agente, qué decide y qué no | `references/00-flujo.md`, `templates/ficha-agente.md` |
-| Criterio, casos, línea base y comparación de versiones | `references/01-evals.md`, `templates/criterio-eval.md` |
+| Criterio, casos, línea base, calificación y comparación de versiones | `references/01-evals.md`, `templates/criterio-eval.md` |
 | Permisos, ataques y prueba del señuelo | `references/02-permisos-y-ataques.md`, `shared/agent-workflow.md` ("Seguridad de skills y agentes") |
 
 Diseño de agentes con varias herramientas, despliegue y monitoreo todavía no están escritos: al llegar a esas etapas, decirlo y resolverlas con el responsable.
 
-Si el agente ya existe, empezar por medir la línea base antes de proponer cambios.
+Si el agente ya existe, hacer primero un discovery corto (`references/00-flujo.md`, "Agente que ya existe") y después medir la línea base, antes de proponer cambios.
 
 ## Reglas que no se negocian
 
