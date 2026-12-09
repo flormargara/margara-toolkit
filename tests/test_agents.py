@@ -88,6 +88,21 @@ class CompareEvalsTest(CheckTest):
         self.assertIn("5 casos comparables", r.stdout)
         self.assertIn("1 repeticiones", r.stdout)
 
+    def test_filas_por_revisar_no_se_comparan(self):
+        r = self.compare(self.runs(), self.runs(c04=[OK, "revisar", OK]))
+        self.assertFails(r, "PENDIENTE candidata", "c04", code=3)
+        self.assertNotIn("Veredicto", r.stdout)
+        r = self.compare(self.runs(c01=["revisar"] * 3), self.runs())
+        self.assertFails(r, "PENDIENTE base", "c01", code=3)
+
+    def test_revisar_con_otro_nombre_o_apagado(self):
+        rows = self.runs(c04=[OK, "dudoso", OK])
+        self.assertFails(self.compare(self.runs(), rows, "--revisar", "dudoso"), "PENDIENTE", code=3)
+        # Sin --revisar, "revisar" es una falla menor: c04 empeora a medias y solo avisa.
+        r = self.compare(self.runs(), self.runs(c04=[OK, "revisar", OK]), "--revisar", "")
+        self.assertPasses(r)
+        self.assertIn("empeoraron a medias", r.stdout)
+
     def test_entradas_que_no_se_pueden_comparar(self):
         rows = self.runs()
         self.assertFails(self.compare(rows, [*rows, rows[0]]), "fila repetida", code=2)
@@ -95,6 +110,7 @@ class CompareEvalsTest(CheckTest):
         self.assertFails(self.compare(rows, [["c00", 1, ""]]), "no pueden estar vacíos", code=2)
         self.assertFails(self.compare(rows, rows, "--ok", "pass"), "revisar los nombres", code=2)
         self.assertFails(self.compare(rows, rows, "--ok", OK, "--grave", OK), "no puede ser", code=2)
+        self.assertFails(self.compare(rows, rows, "--revisar", OK), "no puede ser --revisar", code=2)
         self.assertFails(run(COMPARE, self.tmp / "no.csv", self.tmp / "no.csv"), "no se pudo leer", code=2)
 
 

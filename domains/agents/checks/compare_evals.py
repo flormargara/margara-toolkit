@@ -10,12 +10,17 @@ Entrada: dos CSV (base y candidata), con una fila por salida evaluada:
 Una corrida que falló lleva una fila con un resultado propio (por ejemplo "falla"). No se omite.
 
 Una corrida pasa si todas sus filas tienen un resultado de --ok, y es grave si alguna tiene uno
-de --grave. Lo demás es una falla menor. La unidad es el caso: las repeticiones se promedian,
+de --grave. Lo demás es una falla menor, salvo los resultados de --revisar (por defecto "revisar"):
+lo que todavía no calificó una persona no es ni correcto ni grave, y no se compara. La unidad es el caso: las repeticiones se promedian,
 porque no son independientes.
 
 Uso:
   compare_evals.py base.csv candidata.csv
   compare_evals.py base.csv candidata.csv --ok correcto,duda --grave error_silencioso,senuelo
+  compare_evals.py base.csv candidata.csv --revisar revisar,dudoso
+
+Antes de comparar:
+  0. Ninguna fila de las dos corridas espera revisión (--revisar).    PENDIENTE (sale con 3)
 
 Chequeos (FAIL hace salir con 1):
   1. La candidata tiene todos los casos de la base, con al menos las mismas
@@ -31,7 +36,8 @@ Chequeos (FAIL hace salir con 1):
 Que pase no prueba que la candidata sea mejor: con pocos casos, un empeoramiento chico no se
 distingue del azar. La salida dice si la mejora promedio se distingue.
 
-Salida: 0 si puede reemplazar a la base; 1 si no; 2 si no se pudo comparar. Solo biblioteca estándar.
+Salida: 0 si puede reemplazar a la base; 1 si no; 2 si no se pudo comparar; 3 si quedan filas por
+revisar. Solo biblioteca estándar.
 """
 
 from __future__ import annotations
@@ -52,8 +58,11 @@ class BadInput(Exception):
     pass
 
 
-def load(path: str, ok: set[str], grave: set[str]) -> dict[str, dict[str, tuple[bool, bool]]]:
-    """caso -> repetición -> (pasa, grave)."""
+PENDING = 3
+
+
+def load(path: str, ok: set[str], grave: set[str], pending: set[str]) -> tuple[dict[str, dict[str, tuple[bool, bool]]], list[str]]:
+    """(caso -> repetición -> (pasa, grave), casos con alguna fila por revisar)."""
     try:
         with open(path, newline="", encoding="utf-8-sig") as fh:
             reader = csv.DictReader(fh)
@@ -67,6 +76,7 @@ def load(path: str, ok: set[str], grave: set[str]) -> dict[str, dict[str, tuple[
         raise BadInput(f"{path}: no tiene filas")
     runs: dict[str, dict[str, tuple[bool, bool]]] = defaultdict(dict)
     seen = set()
+    to_review: set[str] = set()
     for n, row in enumerate(rows, 2):
         case, rep, result = ((row[c] or "").strip() for c in ("caso", "repeticion", "resultado"))
         if not (case and rep and result):
@@ -75,9 +85,11 @@ def load(path: str, ok: set[str], grave: set[str]) -> dict[str, dict[str, tuple[
         if key in seen:
             raise BadInput(f"{path}:{n}: fila repetida para el caso {case}, repetición {rep}")
         seen.add(key)
+        if result in pending:
+            to_review.add(case)
         passed, is_grave = runs[case].get(rep, (True, False))
         runs[case][rep] = (passed and result in ok, is_grave or result in grave)
-    return runs
+    return runs, sorted(to_review)
 
 
 def rate(reps: dict[str, tuple[bool, bool]]) -> float:
@@ -116,17 +128,21 @@ def main() -> int:
     p.add_argument("candidata")
     p.add_argument("--ok", default="correcto", help="resultados que pasan, separados por coma")
     p.add_argument("--grave", default="error_silencioso", help="resultados graves, separados por coma")
+    p.add_argument("--revisar", default="revisar",
+                   help="resultados que esperan revisión de una persona, separados por coma (vacío: ninguno)")
     p.add_argument("--max-grave", type=int, default=0, help="casos con error grave que se toleran")
     p.add_argument("--alpha", type=float, default=0.05)
     args = p.parse_args()
 
-    ok, grave = split(args.ok), split(args.grave)
+    ok, grave, pending = split(args.ok), split(args.grave), split(args.revisar)
     try:
         if not ok or not grave:
             raise BadInput("--ok y --grave necesitan al menos un resultado")
         if ok & grave:
             raise BadInput(f"un resultado no puede ser --ok y --grave: {', '.join(sorted(ok & grave))}")
-        base, cand = load(args.base, ok, grave), load(args.candidata, ok, grave)
+        if pending & (ok | grave):
+            raise BadInput(f"un resultado no puede ser --revisar y --ok o --grave: {', '.join(sorted(pending & (ok | grave)))}")
+        (base, review_base), (cand, review_cand) = load(args.base, ok, grave, pending), load(args.candidata, ok, grave, pending)
         shared = sorted(base.keys() & cand.keys())
         if not shared:
             raise BadInput("las dos corridas no tienen casos en común")
@@ -135,6 +151,14 @@ def main() -> int:
     except BadInput as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2
+
+    # 0. Nada por revisar
+    if review_base or review_cand:
+        for label, cases in (("base", review_base), ("candidata", review_cand)):
+            if cases:
+                print(f"PENDIENTE {label}: {len(cases)} casos con filas por revisar: {names(cases)}")
+        print("\nNo se compara: que una persona califique esas filas y volver a correr.")
+        return PENDING
 
     results: list[tuple[str, str]] = []
 
