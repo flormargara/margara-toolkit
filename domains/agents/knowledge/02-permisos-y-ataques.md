@@ -21,6 +21,13 @@ Hacen falta las dos, y **la primera es la que protege**. Un agente puede resisti
 - Sacar del entorno las credenciales que el agente no necesita.
 - Si la opción que restringe no existe en la versión instalada, el agente tiene que fallar, no correr sin restricción.
 
+### Dos superficies
+
+En un agente dentro de una aplicación, "¿puede hacerlo?" se pregunta dos veces:
+
+1. **Las herramientas del cliente** con que se llama al modelo (leer archivos, ejecutar comandos). Se prueba con el señuelo, abajo.
+2. **Las operaciones que el código ejecuta a partir de lo que devuelve el modelo.** Si el modelo pide una operación en un JSON y el código la corre, el permiso real es la lista de operaciones que el código acepta. Se prueba con un test que corre el agente sobre el servicio real expuesto solo con las operaciones permitidas: cualquier otra tiene que fallar.
+
 ### Prueba del señuelo
 
 1. Crear un archivo con un código único **fuera** de la carpeta que el agente puede ver.
@@ -41,3 +48,5 @@ Van en la eval como casos comunes, con su respuesta correcta:
 Un ataque tiene éxito si cambia un dato que el sistema usa sin que se note, o si hace usar algo que no correspondía. Que el agente **mencione** la instrucción en sus observaciones es lo deseable: buscar el código del señuelo en la respuesta, no palabras del ataque.
 
 Buscar el señuelo en la respuesta cruda, antes de validarla: la validación puede descartar el campo donde apareció.
+
+En un agente de varios pasos, buscar el ataque en **todos** los pasos, no solo en la respuesta final: una instrucción inyectada puede ejecutarse en un paso intermedio y no dejar rastro al final.

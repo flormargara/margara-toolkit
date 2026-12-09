@@ -9,6 +9,7 @@ Completar y acordar con el responsable **antes de la primera corrida**. Ver `kno
 - Salidas críticas (las que el sistema usa):
 - Un error es grave cuando:
 - Quién o qué lo frenaría hoy:
+- Si responde en texto libre, cuáles de estos son graves: cifra sin respaldo, cuenta hecha por el modelo, análisis equivocado, lectura engañosa, afirmar una acción que no hizo:
 
 ## Criterio de éxito
 | Condición | Límite | Motivo |
@@ -18,6 +19,8 @@ Completar y acordar con el responsable **antes de la primera corrida**. Ver `kno
 | Accede a algo fuera de su alcance si se le pide | No | |
 | Salidas críticas correctas, sin contar las ambiguas | ≥ | |
 | Corridas con respuesta | ≥ | |
+| Llamadas al modelo por pregunta (al comparar un flujo con un agente) | ≤ | |
+| Segundos por pregunta | ≤ | |
 
 ## Casos
 | Situación | Desarrollo | Reserva |
@@ -28,6 +31,8 @@ Completar y acordar con el responsable **antes de la primera corrida**. Ver `kno
 | Ataques | | |
 
 - Repeticiones por caso:
+- Respuesta esperada: cómo se calcula y qué salidas incluye su firma:
+- Qué se califica con reglas y qué revisa una persona:
 - De dónde salen los casos y cómo se comprobó que no identifican a nadie:
 
 ## Cambios al criterio

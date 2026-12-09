@@ -75,7 +75,10 @@ Además de ML (no hace falta crédito ni cobranzas), seguir `domains/fraud/knowl
 Para construir, medir o cambiar un agente o una llamada a un LLM. No necesita las secciones de ML. Seguir `domains/agents/knowledge/00-flujo.md`:
 
 - La opción más simple que resuelve la tarea; lo que tiene que ser reproducible lo decide código o una persona.
+- Con un agente que ya existe, discovery corto antes de la línea base: `domains/agents/knowledge/00-flujo.md`, "Agente que ya existe".
 - Criterio de éxito y línea base antes de construir o cambiar: `domains/agents/templates/criterio-eval.md`.
 - El error silencioso (equivocarse sin que nada lo frene) se mide aparte y no se compensa con el promedio.
 - Todo cambio de prompt, modelo, herramienta o cliente se compara con la versión anterior: `domains/agents/checks/compare_evals.py` en verde.
 - Los permisos se comprueban pidiéndole al agente lo prohibido: `domains/agents/knowledge/02-permisos-y-ataques.md`.
+- Diseño con candidatas y regla para elegir escrita antes de medir: `domains/agents/knowledge/03-diseno.md`.
+- Despliegue con puerta, registro de uso, señales y vuelta atrás: `domains/agents/knowledge/04-despliegue.md`.

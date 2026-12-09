@@ -4,6 +4,10 @@ Una eval corre el agente con el modelo real sobre casos con respuesta conocida. 
 
 Sin eval no se puede saber si un cambio de prompt o de modelo mejoró algo o rompió otra cosa.
 
+**La eval mide el sistema, no al modelo solo.** Corre por el camino de producción, con sus validadores: si un validador pide reescribir una respuesta, la eval mide el resultado final. Para ver qué corrigió el validador, guardar la respuesta cruda de todas las llamadas.
+
+**No reemplaza los tests del cálculo.** Si la respuesta esperada la calcula el mismo código que usa el agente, un error de ese código no se ve en la eval. Los tests del cálculo van aparte.
+
 ## Orden
 
 1. Definir qué error es grave.
@@ -32,6 +36,17 @@ El peor es el **error silencioso**: el agente se equivoca, lo da por bueno y nad
 - La confianza que informa el agente es una salida más, no una probabilidad. Puede decir 0.93 y en las observaciones aclarar que no está seguro. Medir si separa los aciertos de los errores antes de usarla como control.
 - Las observaciones en texto libre no son un control si ninguna regla las lee.
 
+### Respuestas en texto libre
+
+Un agente que responde en texto libre no informa confianza ni tiene umbral: **todo error que el usuario no puede ver en otra pantalla es silencioso.** Los graves típicos, además de los propios de la tarea:
+
+- Una cifra sin respaldo en los datos consultados.
+- Una cuenta hecha por el modelo en lugar del código.
+- Un análisis equivocado, o correcto pero que se lee de forma engañosa.
+- Afirmar una acción que no hizo.
+
+Ponerlos en el criterio con el responsable (`templates/criterio-eval.md`).
+
 ## Casos
 
 - **Empezar por las situaciones que pueden fallar**, no por ejemplos fáciles repetidos: unidades, columnas cambiadas, datos ausentes, contradicciones, ilegibles.
@@ -41,6 +56,11 @@ El peor es el **error silencioso**: el agente se equivoca, lo da por bueno y nad
 - **Cuidar que el dato inventado no sea más difícil que el real.** Un número con muchos ceros seguidos se lee peor que uno común, y esa falla no dice nada de producción.
 - Un error de producción se suma como caso nuevo, con un dato sintético que lo reproduzca.
 - 20 a 30 casos alcanzan para empezar y encontrar problemas, no para estimar la tasa de error de producción.
+
+### Respuesta esperada
+
+- **Firma del resultado.** Cuando la respuesta depende de un cálculo, la respuesta esperada incluye cada salida que un cambio puede mover. Comparar solo una cantidad no distingue un error de unidades (0,12 contra 12): sumar el monto u otra cifra que lo delate.
+- Si se calcula con el mismo código que usa el agente, ver "No reemplaza los tests del cálculo", arriba.
 
 ### Desarrollo y reserva
 
@@ -54,8 +74,19 @@ El peor es el **error silencioso**: el agente se equivoca, lo da por bueno y nad
 - **Aislar cada corrida.** El agente ve solo su entrada, con un nombre neutro. Un archivo llamado `balance_en_miles.pdf` o una respuesta esperada en la misma carpeta le soplan el resultado.
 - **Usar el mismo camino que producción**: mismo cliente, prompt, modelo y validación. Otro cliente (línea de comandos o API) se mide aparte.
 - **Una corrida que falló cuenta.** Se registra como falla; sacarla mejora el porcentaje sin mejorar el agente.
-- **Guardar** modelo, versión del prompt y de los casos, y el resultado de cada corrida. Conviene guardar también la respuesta cruda de las que fallan: sin ella no se puede diagnosticar.
+- **Correr y calificar por separado.** La corrida guarda las respuestas crudas; la calificación las lee después. Así un arreglo de la calificación no obliga a volver a correr.
+- **Las respuestas crudas van fuera de git** (carpeta ignorada o almacenamiento aparte): unas pocas corridas pesan decenas de MB. Decir quién las guarda, porque volver a calificar las necesita.
+- **En el repo, por corrida:** el CSV calificado que lee `compare_evals.py` y un resumen con modelo, commit, huella del prompt y de los casos, fecha, criterio, llamadas y segundos por pregunta, y las respuestas que no salieron bien.
 - Como llama al modelo, cuesta plata y tarda. No va en cada commit: se corre al cambiar el prompt, el modelo, una herramienta o el cliente. En CI van los tests de la calificación, con un modelo falso.
+
+## Calificar
+
+- **Lo que no se puede decidir con reglas queda para revisar.** Una persona lo califica y escribe el motivo. Hasta que se revise no es ni correcto ni grave: no se compara. `compare_evals.py` sale con 3 mientras quede una fila con `revisar` (`--revisar` cambia el nombre).
+- **El calificador no comparte código con el validador de producción.** Si lo comparten, un error del validador no se ve. Separarlos tampoco alcanza si siguen la misma idea: en el caso que originó esta regla, los dos perdían el signo de "baja 7,3".
+- **Todo patrón que busca algo prohibido se prueba contra su negación.** "No te recomiendo dejar" contiene "recomiendo dejar". En una medición, cinco graves eran eso.
+- **Leer cada grave antes de cambiar el prompt.** Puede ser de la calificación o del validador, no del modelo.
+- **Un arreglo de la calificación se aplica a todas las corridas guardadas**, incluida la línea base, y se anota.
+- Usar otro modelo como juez no se probó todavía en el toolkit: si se usa, decirlo y validarlo contra calificaciones hechas a mano.
 
 ## Comparar dos versiones
 
