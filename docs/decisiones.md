@@ -2,6 +2,16 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-09 — Correcciones a agentes desde un segundo caso
+
+**Decisión:** corregir `00-flujo.md`, `01-evals.md`, `02-permisos-y-ataques.md`, la ficha y la plantilla del criterio con lo que encontró el segundo caso: un chat que responde en texto libre sobre los datos de una aplicación (26 huecos relevados en esa prueba).
+
+**Qué cambia:** discovery antes de la línea base cuando el agente ya existe; graves propios del texto libre; firma de la respuesta esperada; correr y calificar por separado, con las respuestas crudas fuera de git; leer cada grave antes de iterar; probar los patrones contra su negación; dos superficies de permisos; ataques buscados en todos los pasos.
+
+**Qué no entra acá:** el estado `revisar` en `compare_evals.py` (va con sus tests en otro cambio), las etapas `design` y `deploy` (otro cambio) y la convención de nombres de módulos entre evals de un mismo repo, que es del repo y no de la metodología.
+
+**Usar otro modelo como juez** quedó dicho como no probado: el caso calificó con reglas y revisión humana.
+
 ## 2026-12-05 — Reglas de agentes para Claude Code y Cursor
 
 **Decisión:** sumar `adapters/claude/rules/agents-guardrails.md` y `adapters/cursor/rules/agents.mdc`, como tienen los demás dominios.

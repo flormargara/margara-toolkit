@@ -60,6 +60,7 @@ Cada regla de un dominio se puede describir con tres atributos. Así se ve qué 
 Al tomar notebooks, scripts o queries para llevarlos a producción, marcar como riesgo, sin descartarlo en silencio:
 
 - Credenciales o secretos en el código.
+- Bases de datos "de demo" o de prueba con datos reales de personas. Revisar su origen antes de usarlas en tests o evals.
 - Rutas absolutas de la máquina de quien lo escribió.
 - Notebooks con estado oculto: celdas ejecutadas fuera de orden o variables globales modificadas entre celdas.
 
