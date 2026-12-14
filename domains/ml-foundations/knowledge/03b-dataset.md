@@ -52,4 +52,6 @@ Si un chequeo falla, la matriz no está lista: se corrige y se repite. No se doc
 
 Con el gate en verde, escribir el contrato (`templates/dataset-contract.md`): columnas y tipos, filas por partición, ubicación de cada exportación y cómo cargarla, sampling y semilla, veredictos del gate y la nota de que la receta es la que reutiliza la inferencia.
 
+Si las tablas de origen se reescriben, volver a correr la receta no reproduce la matriz. En ese caso la matriz se publica junto con el modelo y el contrato nombra la materialización publicada (la URI que lee `dataset.path`, o `pendiente` con su motivo). Las features que se calculan en producción y todavía no están en la librería se listan en el contrato, con su nombre o el de su grupo del feature store.
+
 Los experimentos se comparan solo dentro de una misma versión del dataset (`04-modelado.md`).
