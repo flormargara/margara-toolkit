@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciclo de vida ML</title>
+<title>ai-mllc en el ciclo de vida de ML</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,13 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .bar{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--line)}
 .bar i{display:block;height:100%}
 .st .t{font-size:12.5px;color:var(--mute)}
-.main{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;padding-top:28px;padding-bottom:56px}
+.main{max-width:1320px;margin:0 auto;padding-top:28px;padding-bottom:56px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tab{min-height:44px;padding:0 16px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cob)}
+.tab small{font-weight:500;margin-left:5px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 36px}
+.pnl{max-width:900px}
 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
 .info{color:var(--mute);margin:0 0 18px;max-width:65ch}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
@@ -91,15 +97,15 @@ aside h3:first-child{margin-top:0}
 .ml .row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:4px 0;font-size:14px}
 .ml .row>span:first-child{color:var(--mute);min-width:84px}
 .ml code{background:var(--card)}
-.whole{max-width:1320px;margin:0 auto;padding-bottom:64px}
+.whole{max-width:1320px;margin:0 auto;padding-top:26px}
 .whole h2{margin-bottom:6px}
-.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
 .piece{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
 .piece b{font:600 15px "Space Grotesk",sans-serif;display:block}
 .piece code{display:inline-block;margin:4px 0}
-.piece p{margin:0;font-size:14px;color:var(--mute)}
+.piece p{margin:0;font-size:13px;color:var(--mute)}
 .note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--cob);padding-left:10px;margin:14px 0 0}
-@media(max-width:900px){.strip .in{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.strip .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(9,150px);min-width:0}.rule summary{grid-template-columns:14px minmax(0,1fr)}.rule .meta{grid-column:2;justify-content:flex-start}.rule .body{padding-left:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -108,37 +114,27 @@ aside h3:first-child{margin-top:0}
 <header class="strip pad">
   <div class="in">
     <div>
-      <h1>Golden rules del ciclo de vida de ML, etapa por etapa</h1>
-      <p class="lead">Qué evalúa ai-mllc al cerrar cada etapa y qué chequeos, plantillas y conocimiento del margara-toolkit la respaldan. Prendé los dominios que usa tu proyecto.</p>
+      <h1>ai-mllc en el ciclo de vida de ML</h1>
+      <p class="lead">Todas las piezas de ai-mllc, etapa por etapa: comandos, skills, golden rules, y los chequeos, plantillas y conocimiento del margara-toolkit que las respaldan. Prendé los dominios que usa tu proyecto.</p>
       <div class="toggles" id="toggles"></div>
     </div>
     <div class="figs" id="figs"></div>
     <div class="cmd"><span>Catálogo del proyecto:</span><code id="cmd"></code><button class="copy" id="copy" type="button">Copiar</button><span id="skill"></span></div>
   </div>
 </header>
+<section class="whole pad" aria-labelledby="wh">
+  <h2 id="wh">Piezas de ai-mllc</h2>
+  <div class="pieces" id="pieces"></div>
+</section>
 <section class="route pad" aria-label="Etapas">
   <div class="scroll"><div class="track" id="track"></div></div>
 </section>
 <main class="main pad">
-  <section>
-    <h2 id="stTitle"></h2>
-    <p class="info" id="stInfo"></p>
-    <div class="filters" id="filters">
-      <button class="chip" data-f="blq" aria-pressed="false" type="button">Solo bloqueantes</button>
-      <button class="chip" data-m="check_determinista" aria-pressed="false" type="button">Chequeo determinista</button>
-      <button class="chip" data-m="atestacion" aria-pressed="false" type="button">Atestación</button>
-      <button class="chip" data-m="discusion" aria-pressed="false" type="button">Discusión</button>
-      <input id="q" type="search" placeholder="Buscar en las reglas" aria-label="Buscar en las reglas">
-    </div>
-    <div id="rules"></div>
-  </section>
-  <aside id="side"></aside>
+  <h2 id="stTitle"></h2>
+  <p class="info" id="stInfo"></p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="panel" role="tabpanel"></div>
 </main>
-<section class="whole pad" aria-labelledby="wh">
-  <h2 id="wh">Todas las piezas de ai-mllc</h2>
-  <p class="info">Lo que pone ai-mllc, además de las golden rules, los chequeos y el conocimiento del toolkit.</p>
-  <div class="pieces" id="pieces"></div>
-</section>
 <script>
 {
 const D = /*DATA*/null;
@@ -172,7 +168,8 @@ function toggles() {
 function header() {
   const rs = rulesFor(null), a = active();
   const nChecks = new Set(a.flatMap(k => Object.values(D.checks[k]).flat().map(n => k + n.split(" ")[0]))).size;
-  const figs = [[rs.length, "golden rules"], [rs.filter(r => r.fuerza === "bloqueante").length, "bloqueantes"], [rs.filter(r => r.mecanismo === "check_determinista").length, "con chequeo determinista"], [nChecks, "chequeos del toolkit"]];
+  const ms = Object.values(D.mllc.stages), allSkills = new Set(ms.flatMap(m => [m.nuclear, ...m.support]).filter(Boolean));
+  const figs = [[D.stages.filter(s => s.etapa).length, "etapas de ai-mllc"], [allSkills.size, "skills nucleares y de soporte"], [rs.length, "golden rules (" + rs.filter(r => r.fuerza === "bloqueante").length + " bloqueantes)"], [nChecks, "chequeos del toolkit"]];
   document.getElementById("figs").innerHTML = figs.map(([n, t]) => `<div class="fig1"><div class="num">${n}</div><span>${t}</span></div>`).join("");
   document.getElementById("cmd").textContent = `compose.py ${a.map(k => FILE[k]).join(" ")}`;
   const skills = on.co ? ["co"] : a.filter(k => k !== "ml");
@@ -197,40 +194,65 @@ function track() {
   document.getElementById("track").innerHTML = ph + st;
 }
 
-function rules() {
+let tab = "resumen";
+const TABS = [["resumen", "Resumen"], ["reglas", "Golden rules"], ["chequeos", "Chequeos"], ["material", "Plantillas y conocimiento"]];
+
+function tabs() {
   const s = D.stages.find(x => x.id === cur);
+  const n = {reglas: s.etapa ? rulesFor(s.etapa).length : 0, chequeos: checksFor(cur).length};
   document.getElementById("stTitle").textContent = `${s.titulo} · ${s.sub}`;
   document.getElementById("stInfo").textContent = s.info;
-  const q = flt.q.trim().toLowerCase();
-  const rs = (s.etapa ? rulesFor(s.etapa) : []).filter(r =>
-    (!flt.blq || r.fuerza === "bloqueante") && (!flt.mec.size || flt.mec.has(r.mecanismo)) &&
-    (!q || (r.id + " " + r.texto).toLowerCase().includes(q)));
-  const el = document.getElementById("rules");
-  if (!s.etapa) { el.innerHTML = `<p class="empty">Esta etapa no tiene golden rules: ${s.id === "discovery" ? "el discovery es opcional y no cierra con reglas." : "ai-mllc termina antes; acá trabajan los chequeos y el conocimiento del toolkit."}</p>`; return; }
-  el.innerHTML = rs.length ? rs.map(r => `<details class="rule">
-    <summary><span class="dot" style="background:${col(r.dom)}" title="${LABEL[r.dom]}"></span><span class="id">${esc(r.id)}</span>
-      <span class="meta"><span class="tag${r.fuerza === "bloqueante" ? " blq" : ""}">${esc(r.fuerza)}</span><span class="tag${r.mecanismo === "check_determinista" ? " det" : ""}">${esc(MEC[r.mecanismo] || r.mecanismo)}</span>${r.estado !== "active" ? `<span class="tag">${esc(r.estado)}</span>` : ""}</span>
-      <span class="stg">${LABEL[r.dom]} · v${r.v}</span></summary>
-    <div class="body">${md(r.texto)}</div></details>`).join("") : `<p class="empty">Ninguna regla de esta etapa cumple los filtros.</p>`;
+  document.getElementById("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" type="button" data-t="${k}" aria-selected="${k === tab}">${l}${n[k] != null ? `<small>${n[k]}</small>` : ""}</button>`).join("");
 }
 
-function side() {
-  const a = active(), d = (k, n) => D.desc[`${k}:${n}`] || D.desc[`cr:${n}`] || D.desc[`ml:${n}`] || "";
-  const list = (items, mono) => items.length ? items.map(({k, n, p}) => `<div class="tool"><span class="dot" style="background:${col(k)}"></span><span class="nm"${mono ? "" : ' style="font-family:Inter,sans-serif"'}>${esc(n)}</span>${p ? `<p>${esc(p)}</p>` : ""}</div>`).join("") : `<p class="none">Nada propio en esta etapa.</p>`;
-  const checks = checksFor(cur).map(({k, n}) => { const base = n.split(" ")[0]; return {k, n: base === "forbidden_columns" ? "forbidden_columns.txt" : base + ".py" + (n.includes("·") ? " --where control" : ""), p: d(k, base)}; });
-  const tpls = a.flatMap(k => [...(D.templates[k][cur] || []), ...(cur === "deploy" ? D.docTemplates[k] : [])].map(n => ({k, n: `${FILE[k]}/templates/${n}.md`, p: D.desc[`${k}:${n}`] || ""})));
-  const know = a.flatMap(k => (D.knowledge[k][cur] || []).map(n => ({k, n: `${FILE[k]}/knowledge/${n}.md`})));
-  const both = on.cr && on.fr ? `<p class="note">Fraude se apoya solo en ml-foundations. Con crédito y fraude prendidos, los dos catálogos se combinan a mano: el toolkit no los compone juntos.</p>` : "";
-  const M = D.mllc.stages[cur], cd = x => `<code>${esc(x)}</code>`;
-  const ml = M ? `<h3>ai-mllc en esta etapa</h3><div class="ml">${M.token ? `<div class="row"><span>Comando</span>${cd(M.token)}</div>` : ""}${M.nuclear ? `<div class="row"><span>Skill nuclear</span>${cd(M.nuclear)}</div>` : ""}${M.support.length ? `<div class="row"><span>De soporte</span>${M.support.map(cd).join(" ")}</div>` : ""}${M.cap.length ? `<div class="row"><span>Capacidades</span>${M.cap.map(cd).join(" ")}</div>` : ""}${M.nota ? `<p class="none">${esc(M.nota)}</p>` : ""}</div>` : "";
-  document.getElementById("side").innerHTML = `${ml}<h3>Chequeos</h3>${list(checks, true)}<h3>Plantillas</h3>${list(tpls, true)}<h3>Conocimiento</h3>${list(know, true)}${both}`;
+const dsc = (k, n) => D.desc[`${k}:${n}`] || D.desc[`cr:${n}`] || D.desc[`ml:${n}`] || "";
+const toolList = (items, mono) => items.length ? items.map(({k, n, p}) => `<div class="tool"><span class="dot" style="background:${col(k)}"></span><span class="nm"${mono ? "" : ' style="font-family:Inter,sans-serif"'}>${esc(n)}</span>${p ? `<p>${esc(p)}</p>` : ""}</div>`).join("") : `<p class="none">Nada propio en esta etapa.</p>`;
+
+function panel() {
+  const s = D.stages.find(x => x.id === cur), el = document.getElementById("panel"), a = active();
+  if (tab === "resumen") {
+    const M = D.mllc.stages[cur], cd = x => `<code>${esc(x)}</code>`;
+    const rs = s.etapa ? rulesFor(s.etapa) : [];
+    const rows = [["Comando", M.token ? cd(M.token) : ""], ["Skill nuclear", M.nuclear ? cd(M.nuclear) : ""], ["De soporte", M.support.map(cd).join(" ")], ["Capacidades", M.cap.map(cd).join(" ")]].filter(r => r[1]);
+    const doms = a.map(k => { const n = rs.filter(r => r.dom === k).length; return n ? `<span class="tag" style="border-color:${col(k)}">${LABEL[k]}: ${n}</span>` : ""; }).join(" ");
+    el.innerHTML = `<div class="pnl"><div class="ml">${rows.map(([l, v]) => `<div class="row"><span>${l}</span>${v}</div>`).join("")}${M.nota ? `<p class="none">${esc(M.nota)}</p>` : ""}</div>
+      <h3>Qué respalda el toolkit</h3>
+      <p>${s.etapa ? `${rs.length} golden rules (${rs.filter(r => r.fuerza === "bloqueante").length} bloqueantes) ${doms}` : "Esta etapa no cierra con golden rules."}<br>${checksFor(cur).length} chequeos · ${a.flatMap(k => (D.templates[k][cur] || [])).length + (cur === "deploy" ? a.flatMap(k => D.docTemplates[k]).length : 0)} plantillas · ${a.flatMap(k => D.knowledge[k][cur] || []).length} documentos de conocimiento.</p></div>`;
+  } else if (tab === "reglas") {
+    const q = flt.q.trim().toLowerCase();
+    const rs = (s.etapa ? rulesFor(s.etapa) : []).filter(r =>
+      (!flt.blq || r.fuerza === "bloqueante") && (!flt.mec.size || flt.mec.has(r.mecanismo)) &&
+      (!q || (r.id + " " + r.texto).toLowerCase().includes(q)));
+    const filters = `<div class="filters" id="filters">
+      <button class="chip" data-f="blq" aria-pressed="${flt.blq}" type="button">Solo bloqueantes</button>
+      <button class="chip" data-m="check_determinista" aria-pressed="${flt.mec.has("check_determinista")}" type="button">Chequeo determinista</button>
+      <button class="chip" data-m="atestacion" aria-pressed="${flt.mec.has("atestacion")}" type="button">Atestación</button>
+      <button class="chip" data-m="discusion" aria-pressed="${flt.mec.has("discusion")}" type="button">Discusión</button>
+      <input id="q" type="search" value="${esc(flt.q)}" placeholder="Buscar en las reglas" aria-label="Buscar en las reglas"></div>`;
+    const list = !s.etapa ? `<p class="empty">Esta etapa no tiene golden rules: ${s.id === "discovery" ? "el discovery es opcional y no cierra con reglas." : "ai-mllc termina antes; acá trabajan los chequeos y el conocimiento del toolkit."}</p>`
+      : rs.length ? rs.map(r => `<details class="rule">
+      <summary><span class="dot" style="background:${col(r.dom)}" title="${LABEL[r.dom]}"></span><span class="id">${esc(r.id)}</span>
+        <span class="meta"><span class="tag${r.fuerza === "bloqueante" ? " blq" : ""}">${esc(r.fuerza)}</span><span class="tag${r.mecanismo === "check_determinista" ? " det" : ""}">${esc(MEC[r.mecanismo] || r.mecanismo)}</span>${r.estado !== "active" ? `<span class="tag">${esc(r.estado)}</span>` : ""}</span>
+        <span class="stg">${LABEL[r.dom]} · v${r.v}</span></summary>
+      <div class="body">${md(r.texto)}</div></details>`).join("") : `<p class="empty">Ninguna regla de esta etapa cumple los filtros.</p>`;
+    el.innerHTML = `<div class="pnl">${s.etapa ? filters : ""}<div id="rules">${list}</div></div>`;
+    const qi = document.getElementById("q"); if (qi) qi.addEventListener("input", e => { flt.q = e.target.value; const p = e.target.selectionStart; panel(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(p, p); });
+  } else if (tab === "chequeos") {
+    const checks = checksFor(cur).map(({k, n}) => { const base = n.split(" ")[0]; return {k, n: base === "forbidden_columns" ? "forbidden_columns.txt" : base + ".py" + (n.includes("·") ? " --where control" : ""), p: dsc(k, base)}; });
+    el.innerHTML = `<div class="pnl">${toolList(checks, true)}</div>`;
+  } else {
+    const tpls = a.flatMap(k => [...(D.templates[k][cur] || []), ...(cur === "deploy" ? D.docTemplates[k] : [])].map(n => ({k, n: `${FILE[k]}/templates/${n}.md`, p: D.desc[`${k}:${n}`] || ""})));
+    const know = a.flatMap(k => (D.knowledge[k][cur] || []).map(n => ({k, n: `${FILE[k]}/knowledge/${n}.md`})));
+    const both = on.cr && on.fr ? `<p class="note">Fraude se apoya solo en ml-foundations. Con crédito y fraude prendidos, los dos catálogos se combinan a mano: el toolkit no los compone juntos.</p>` : "";
+    el.innerHTML = `<div class="cols"><div><h3>Plantillas</h3>${toolList(tpls, true)}</div><div><h3>Conocimiento</h3>${toolList(know, true)}</div></div>${both}`;
+  }
 }
 
 function pieces() {
   document.getElementById("pieces").innerHTML = D.mllc.pieces.map(p => `<div class="piece"><b>${esc(p.n)}</b><code>${esc(p.id)}</code><p>${esc(p.d)}</p></div>`).join("");
 }
 
-function render() { pieces(); toggles(); header(); track(); rules(); side(); }
+function render() { pieces(); toggles(); header(); track(); tabs(); panel(); }
 
 document.getElementById("toggles").addEventListener("click", e => {
   const b = e.target.closest(".tg"); if (!b || b.dataset.k === "ml") return;
@@ -241,22 +263,24 @@ document.getElementById("toggles").addEventListener("click", e => {
 });
 document.getElementById("track").addEventListener("click", e => {
   const b = e.target.closest(".st"); if (!b) return;
-  cur = b.dataset.s; history.replaceState(null, "", "#" + cur); track(); rules(); side();
+  cur = b.dataset.s; history.replaceState(null, "", "#" + cur); track(); tabs(); panel();
 });
-document.getElementById("filters").addEventListener("click", e => {
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  tab = b.dataset.t; tabs(); panel();
+});
+document.getElementById("panel").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   if (b.dataset.f) flt.blq = !flt.blq;
   else flt.mec.has(b.dataset.m) ? flt.mec.delete(b.dataset.m) : flt.mec.add(b.dataset.m);
-  b.setAttribute("aria-pressed", b.dataset.f ? flt.blq : flt.mec.has(b.dataset.m));
-  rules();
+  panel();
 });
-document.getElementById("q").addEventListener("input", e => { flt.q = e.target.value; rules(); });
 document.getElementById("copy").addEventListener("click", async e => {
   const t = `python3 ~/projects/margara-toolkit/adapters/mllc/${document.getElementById("cmd").textContent} --out .claude/mllc-golden-rules.md`;
   try { await navigator.clipboard.writeText(t); e.target.textContent = "Copiado"; } catch (err) { e.target.textContent = "No se pudo copiar"; }
   setTimeout(() => { e.target.textContent = "Copiar"; }, 1600);
 });
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (stageIds.includes(h)) { cur = h; track(); rules(); side(); } });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (stageIds.includes(h)) { cur = h; track(); tabs(); panel(); } });
 render();
 }
 </script>
