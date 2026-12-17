@@ -87,6 +87,17 @@ aside h3:first-child{margin-top:0}
 .tool .nm{font:500 14.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
 .tool p{grid-column:2;margin:0;font-size:14px;color:var(--mute)}
 .none{font-size:14px;color:var(--mute);margin:0}
+.ml{background:var(--zone);border-radius:10px;padding:12px 14px;margin:0 0 6px}
+.ml .row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:4px 0;font-size:14px}
+.ml .row>span:first-child{color:var(--mute);min-width:84px}
+.ml code{background:var(--card)}
+.whole{max-width:1320px;margin:0 auto;padding-bottom:64px}
+.whole h2{margin-bottom:6px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.piece{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.piece b{font:600 15px "Space Grotesk",sans-serif;display:block}
+.piece code{display:inline-block;margin:4px 0}
+.piece p{margin:0;font-size:14px;color:var(--mute)}
 .note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--cob);padding-left:10px;margin:14px 0 0}
 @media(max-width:900px){.strip .in{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(9,150px);min-width:0}.rule summary{grid-template-columns:14px minmax(0,1fr)}.rule .meta{grid-column:2;justify-content:flex-start}.rule .body{padding-left:4px}}
@@ -123,6 +134,11 @@ aside h3:first-child{margin-top:0}
   </section>
   <aside id="side"></aside>
 </main>
+<section class="whole pad" aria-labelledby="wh">
+  <h2 id="wh">Todas las piezas de ai-mllc</h2>
+  <p class="info">Lo que pone ai-mllc, además de las golden rules, los chequeos y el conocimiento del toolkit.</p>
+  <div class="pieces" id="pieces"></div>
+</section>
 <script>
 {
 const D = /*DATA*/null;
@@ -205,10 +221,16 @@ function side() {
   const tpls = a.flatMap(k => [...(D.templates[k][cur] || []), ...(cur === "deploy" ? D.docTemplates[k] : [])].map(n => ({k, n: `${FILE[k]}/templates/${n}.md`, p: D.desc[`${k}:${n}`] || ""})));
   const know = a.flatMap(k => (D.knowledge[k][cur] || []).map(n => ({k, n: `${FILE[k]}/knowledge/${n}.md`})));
   const both = on.cr && on.fr ? `<p class="note">Fraude se apoya solo en ml-foundations. Con crédito y fraude prendidos, los dos catálogos se combinan a mano: el toolkit no los compone juntos.</p>` : "";
-  document.getElementById("side").innerHTML = `<h3>Chequeos</h3>${list(checks, true)}<h3>Plantillas</h3>${list(tpls, true)}<h3>Conocimiento</h3>${list(know, true)}${both}`;
+  const M = D.mllc.stages[cur], cd = x => `<code>${esc(x)}</code>`;
+  const ml = M ? `<h3>ai-mllc en esta etapa</h3><div class="ml">${M.token ? `<div class="row"><span>Comando</span>${cd(M.token)}</div>` : ""}${M.nuclear ? `<div class="row"><span>Skill nuclear</span>${cd(M.nuclear)}</div>` : ""}${M.support.length ? `<div class="row"><span>De soporte</span>${M.support.map(cd).join(" ")}</div>` : ""}${M.cap.length ? `<div class="row"><span>Capacidades</span>${M.cap.map(cd).join(" ")}</div>` : ""}${M.nota ? `<p class="none">${esc(M.nota)}</p>` : ""}</div>` : "";
+  document.getElementById("side").innerHTML = `${ml}<h3>Chequeos</h3>${list(checks, true)}<h3>Plantillas</h3>${list(tpls, true)}<h3>Conocimiento</h3>${list(know, true)}${both}`;
 }
 
-function render() { toggles(); header(); track(); rules(); side(); }
+function pieces() {
+  document.getElementById("pieces").innerHTML = D.mllc.pieces.map(p => `<div class="piece"><b>${esc(p.n)}</b><code>${esc(p.id)}</code><p>${esc(p.d)}</p></div>`).join("");
+}
+
+function render() { pieces(); toggles(); header(); track(); rules(); side(); }
 
 document.getElementById("toggles").addEventListener("click", e => {
   const b = e.target.closest(".tg"); if (!b || b.dataset.k === "ml") return;
