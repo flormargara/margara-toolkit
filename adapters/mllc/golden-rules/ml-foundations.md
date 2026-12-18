@@ -119,14 +119,14 @@ Correr `python3 check_feature_names.py <lista_de_features.txt>` (o el CSV del da
 
 En la etapa de features, la selección usa solo criterios sin target (cobertura, varianza, leakage estructural, redundancia, estabilidad de distribución) y nunca abre la columna del target. Lo que mira el target (IV, relación con el target, Boruta, importancias) es selección predictiva y pertenece al modelado, dentro de train. Ver `03-features.md`, "Dos modos".
 
-## ml-integridad-del-dataset (v1)
+## ml-integridad-del-dataset (v2)
 
 - fuerza: bloqueante
 - etapa: dataset
 - mecanismo: check_determinista
 - estado: active
 
-Correr `python3 check_dataset.py --split train=<m_train> --split val=<m_val> [--split score=<m_score>] --universe train=<u_train> --universe val=<u_val> --id-col <id> --target-cols <targets>` sobre las exportaciones reales. Sin `--universe` no se verifican filas ni target preservados: eso es `evidencia_insuficiente`. Ver `03b-dataset.md`.
+Correr `python3 check_dataset.py --split train=<m_train> --split val=<m_val> [--split score=<m_score>] --universe train=<u_train> --universe val=<u_val> --id-col <id> --target-cols <targets>` sobre las exportaciones reales. Sin `--universe` no se verifican filas ni target preservados: eso es `evidencia_insuficiente`. Si las tablas de origen se reescriben y la receta no reproduce la matriz, la matriz también necesita una materialización publicada (la URI que lee `dataset.path`) nombrada en el contrato del dataset; sin ella la integridad no es verificable ni reproducible y es `evidencia_insuficiente`, aunque el contrato declare "reproducibilidad lógica". Ver `03b-dataset.md`.
 
 ## ml-una-receta (v1)
 
