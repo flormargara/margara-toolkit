@@ -84,7 +84,7 @@ El resultado se registra con el comando de ai-mllc:
 
 ```bash
 mllc-core evaluate-golden-rule --config-dir .claude --result-id <id> \
-  --rule-id ml-integridad-del-dataset --rule-version 1 \
+  --rule-id ml-integridad-del-dataset --rule-version 2 \
   --mechanism check_determinista --outcome no_cumple --expected-last-seq <seq>
 ```
 

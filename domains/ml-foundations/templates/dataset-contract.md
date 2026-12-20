@@ -23,6 +23,20 @@
 | Validación | | | | | |
 | Scoring | | | — | | |
 
+## Materialización publicada
+
+Si las tablas de origen se reescriben, volver a correr la receta no reproduce los mismos datos: la matriz se publica junto con el modelo y el contrato nombra el archivo exacto. Sin esto, "reproducibilidad lógica" con exports solo locales no alcanza.
+
+- URI que lee `dataset.path` en la config de entrenamiento (o `pendiente`, con su motivo):
+
+## Features pendientes de la librería
+
+Features que se calculan en producción y todavía no están en `features/` de la librería. Si ya están en un grupo del feature store, basta con nombrar el grupo.
+
+| Feature o grupo | Dónde se calcula hoy |
+|---|---|
+| | |
+
 ## Sampling
 
 - Estrategia (o "se evaluó y no se sampleó"):
