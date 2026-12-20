@@ -11,6 +11,7 @@
 | `rules/fraud-guardrails.md` | `.claude/rules/` de un proyecto de fraude, junto con `ml-guardrails.md` | Copiar al proyecto |
 | `settings.example.json` | `.claude/settings.json` del proyecto | Copiar el bloque `hooks` y ajustar los `--include` |
 | `settings.fraud.example.json` | Igual, en un proyecto de fraude, en lugar del anterior | Copiar el bloque `hooks` y ajustar los `--include` |
+| `settings.gates.example.json` | Igual, además de cualquiera de las anteriores | Sumar el bloque `PreToolUse` y ajustar rutas, fechas y comando de entrenamiento |
 
 ## Las skills
 
@@ -32,8 +33,25 @@ Después de cada edición de código, escanea el archivo editado en busca de col
 - **Fraude:** `settings.fraud.example.json` tiene dos hooks: el general, con los patrones del proyecto, y otro con la lista de fraude del toolkit. Así la lista de fraude se aplica aunque el proyecto no tenga todavía su `forbidden_columns.txt`. Cuando la haya incorporado y ajustado ahí, quitar el segundo.
 - **Usos legítimos:** el código que construye el target sí usa columnas de resultado. Marcar esas líneas con el comentario `leakage-ok`, o dejar esa carpeta fuera de `--include`.
 
+## Los hooks que bloquean
+
+`settings.gates.example.json` tiene dos, que corren antes de cada comando de terminal. Son independientes: se puede usar uno solo.
+
+**Entrenamiento (`check_universe.py --hook`).** Si el comando entrena, corre los chequeos del universo en ese momento y lo bloquea si alguno falla o si no puede leer el archivo.
+
+- **`--training-cmd`:** expresión regular de los comandos que entrenan, repetible. Cada proyecto pone la suya: `'python3? .*src/train'`, `'papermill .*entrenamiento'`, `'make train'`.
+- **El resto de los argumentos** son los de siempre. Al cambiar el corte de datos o el horizonte, actualizarlos también acá.
+- **Universo grande:** el chequeo corre en cada entrenamiento. Si supera el tiempo límite del hook, Claude Code deja pasar el comando; en ese caso, subir `timeout`.
+
+**Cierre (`check_model_card.py --hook`).** Antes de `git push` o `gh pr create`, compara el `doc-anchor` de la ficha con los commits que tocaron el código y bloquea si hay alguno posterior.
+
+- **`--code`:** las carpetas que describe la ficha, repetible. `--closing-cmd` cambia qué comandos cuentan como cierre.
+- **Cuándo sumarlo:** cuando el modelo ya tiene ficha. Sin ficha, bloquea todos los push.
+- **Commit y push van en comandos separados:** si van juntos y hay código sin commitear, bloquea, porque ese commit todavía no existe.
+- **Qué no mira:** si el contenido de la ficha es correcto. Verifica que se haya declarado revisada.
+
+Los dos ven solo los comandos que corre Claude. No cubren lo que se lanza a mano, desde un notebook abierto o desde un pipeline: ahí el chequeo va como paso previo del propio proceso.
+
 ## Pendiente
 
-- Hook que bloquee el entrenamiento si `check_universe.py` no pasó: depende de cómo se lance el entrenamiento en cada proyecto.
-- Hook de cierre que exija la ficha del modelo actualizada.
 - Subagente revisor de modelos: se agrega si el uso muestra que hace falta.

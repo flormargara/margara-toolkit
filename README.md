@@ -32,7 +32,7 @@ docs/           decisiones y su porqué
 |---|---|---|---|
 | ml-foundations | `knowledge/` | Prácticas de ML supervisado con datos en el tiempo, en 11 etapas: ¿hace falta ML? y problem framing, universo y particiones, leakage, features, dataset, modelado, población y sesgo, monitoreo, experimentación e impacto, trazabilidad y documentación | En cualquier proyecto de modelado |
 | ml-foundations | `checks/target_profile.py` | Perfil del target por período: volumen, tasa, tendencia, saltos de régimen y veredicto viable / parcial / descartado | Antes de definir cortes y particiones |
-| ml-foundations | `checks/check_universe.py` | Integridad temporal del universo: orden, horizonte, madurez, entidades repetidas, duplicados | Antes de entrenar |
+| ml-foundations | `checks/check_universe.py` | Integridad temporal del universo: orden, horizonte, madurez, entidades repetidas, duplicados | Antes de entrenar; como hook, bloquea el entrenamiento si no está en verde |
 | ml-foundations | `checks/check_dataset.py` | Gate del dataset: duplicados de grano, filas y target preservados contra el universo, superposición temporal, faltantes, esquema idéntico entre train, validación y scoring | Antes de modelar |
 | ml-foundations | `checks/check_leakage.py` | Detecta columnas prohibidas en código o listas de features (la lista de patrones la pone cada dominio) | Hook después de editar código, y antes de reportar métricas |
 | ml-foundations | `checks/check_concentration.py` | Concentración de la importancia (top-1, top-3, número efectivo de variables) | Al aceptar un modelo |
@@ -41,6 +41,7 @@ docs/           decisiones y su porqué
 | ml-foundations | `checks/check_inputs.py` | Gate de entradas contra un contrato por tabla: esquema y tipos, volumen contra la partición anterior, frescura | Antes de cada corrida; con error, no se publica |
 | ml-foundations | `checks/promotion.py` | Regla de promoción: champion, recalibrado o challenger, con margen mínimo, intervalo bootstrap pareado de la diferencia de la métrica principal (`--metric auc`, `ks`, `pr_auc` o un punto de operación: `recall_at_alert_rate`, `recall_at_fpr`), error de calibración y, opcional, tolerancia para la métrica secundaria | Antes de reemplazar el modelo vigente |
 | ml-foundations | `checks/check_feature_names.py` | Nombres de features contra el estándar `FUENTE_DOMINIO_OPERACION_DESCRIPCION_VENTANA`; devuelve el tipo de cada una por su operación | Al cerrar la lista de features |
+| ml-foundations | `checks/check_model_card.py` | Compara el `doc-anchor` de la ficha con los commits que tocaron el código | Al cerrar el modelo; como hook, antes de `git push` o de abrir un PR |
 | ml-foundations | `templates/` | Ficha del modelo y checklist de validación genéricas; discovery, backlog y handoff de features, contrato del dataset, spec del modelado, leaderboard y ficha de impacto | Durante el modelado, al cerrar el modelo y antes del despliegue |
 | adapters | `mllc/` | Genera el catálogo de golden rules de ai-mllc desde los dominios del toolkit (`compose.py`) y explica cómo usar las skills del toolkit como soporte | En proyectos que usan ai-mllc |
 | credit-scoring | `knowledge/` | Lo específico de scores de riesgo: default y roll rate, ventana de desempeño, WoE/IV, PD y puntos, punto de corte, reject inference, ratings, equidad, bandas de prueba y límites, trazabilidad evaluación → desempeño | Al construir o monitorear un score |
@@ -89,7 +90,7 @@ Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml`, `colle
 
 Estas skills globales siguen a la carpeta del toolkit: sirven para explorar y para los proyectos anteriores a la versión 0.1.0. Un proyecto nuevo usa una copia fija (ver "Versiones").
 
-Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/claude/settings.example.json` (o `settings.fraud.example.json`, en fraude) al `settings.json` del proyecto donde se quieran.
+Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/claude/settings.example.json` (o `settings.fraud.example.json`, en fraude) al `settings.json` del proyecto donde se quieran. Los que bloquean el entrenamiento y el cierre están en `settings.gates.example.json`.
 
 ## Versiones
 

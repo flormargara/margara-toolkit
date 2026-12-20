@@ -48,7 +48,7 @@ Cada documento que describe código (ficha del modelo, `AGENTS.md`, contrato del
 ```
 
 - Se actualiza solo después de releer el documento contra el código, no al commitear cualquier cambio.
-- Si el commit del ancla ya no es el último que tocó el código descripto, el documento está pendiente de revisión: `git log <commit>..HEAD -- <rutas>` muestra qué cambió desde entonces.
+- Si el commit del ancla ya no es el último que tocó el código descripto, el documento está pendiente de revisión: `git log <commit>..HEAD -- <rutas>` muestra qué cambió desde entonces. Para la ficha del modelo lo hace `checks/check_model_card.py`.
 - Un agente que lee un documento con el ancla vieja lo trata como posiblemente desactualizado y lo dice antes de apoyarse en él.
 
 ## Estándar de SQL
