@@ -24,16 +24,30 @@ sin entidades vistas. Entre train y test sigue fallando.
 No automatizable (se recuerda en la salida): que el filtro de elegibilidad sea
 idéntico en train, validación y scoring.
 
-Salida: 0 si todo pasa; 1 si algún chequeo falla. Solo biblioteca estándar.
+Con --hook, se usa antes de cada comando de Claude Code (PreToolUse): lee el JSON por
+stdin y, si el comando coincide con algún --training-cmd, corre los chequeos y lo bloquea
+si alguno falla o si el universo no se puede leer. Los demás comandos pasan sin chequear.
+
+  check_universe.py data/universo.csv --horizon-days 90 --last-data-date 2026-10-31 \
+      --id-col cod_persona --hook --training-cmd 'python3? .*src/train'
+
+Salida: 0 si todo pasa; 1 si algún chequeo falla; en modo hook, 2 si bloquea.
+Solo biblioteca estándar.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
+import io
+import json
+import os
+import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 SCORE_SPLITS = {"score", "scoring", "prediccion", "predicción", "inference"}
 
@@ -121,8 +135,41 @@ def main() -> int:
     p.add_argument("--arbiter-overlap", action="store_true",
                    help="Permitir entidades vistas solo en la última partición de --order (la validación "
                         "final, que se reporta completa y sin entidades vistas); entre las demás sigue fallando")
+    p.add_argument("--hook", action="store_true", help="Modo hook: lee JSON por stdin")
+    p.add_argument("--training-cmd", action="append", default=[], metavar="REGEX",
+                   help="En modo hook, expresión regular de los comandos que entrenan. Repetible.")
     args = p.parse_args()
+    if not args.hook:
+        return evaluate(args)
+    if not args.training_cmd:
+        p.error("--hook necesita al menos un --training-cmd")
+    return run_hook(args)
 
+
+def run_hook(args) -> int:
+    """Bloquea (2) un comando de entrenamiento si el universo no pasa o no se puede verificar."""
+    # Claude Code solo bloquea con 2: cualquier error inesperado tiene que terminar en 2.
+    out = io.StringIO()
+    try:
+        payload = json.load(sys.stdin)
+        command = (payload.get("tool_input") or {}).get("command") or ""
+        if not any(re.search(pattern, command) for pattern in args.training_cmd):
+            return 0
+        project_dir = Path(os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or Path.cwd())
+        args.universe = project_dir / args.universe
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            if evaluate(args) == 0:
+                return 0
+        reason = out.getvalue().strip()
+    except (Exception, SystemExit) as exc:
+        reason = f"no se pudo verificar el universo: {exc}"
+    print("Entrenamiento bloqueado: check_universe.py no está en verde.\n"
+          "Corregir el universo o las particiones y volver a lanzarlo; no cambiar el comando "
+          f"para evitar el chequeo.\n\n{reason}", file=sys.stderr)
+    return 2
+
+
+def evaluate(args) -> int:
     order = [s.strip().lower() for s in args.order.split(",") if s.strip()]
     last = parse_date(args.last_data_date)
     rows = load(args.universe, args.date_col, args.split_col, args.id_col, args.fold_col)

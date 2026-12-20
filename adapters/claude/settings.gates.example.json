@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/projects/margara-toolkit/domains/ml-foundations/checks/check_universe.py\" data/universo.csv --horizon-days 90 --last-data-date 2026-10-31 --id-col cod_persona --hook --training-cmd 'python3? .*src/train'"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/projects/margara-toolkit/domains/ml-foundations/checks/check_model_card.py\" docs/model-card.md --code src --code sql --hook"
+          }
+        ]
+      }
+    ]
+  }
+}

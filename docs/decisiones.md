@@ -2,6 +2,18 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-20 — Hooks que bloquean el entrenamiento y el cierre
+
+**Decisión:** `check_universe.py` suma `--hook`, y `check_model_card.py` es nuevo. Los dos corren antes de un comando de terminal y van en un ejemplo aparte, `settings.gates.example.json`.
+
+**Cómo se reconoce un entrenamiento:** con una expresión regular que pone cada proyecto. Era lo que frenaba este hook, y no hay un valor por defecto que sirva para todos.
+
+**El chequeo corre en el momento:** se descartó guardar un resultado anterior, porque el universo puede cambiar después. Cuesta unos segundos por entrenamiento.
+
+**La ficha se exige al subir y no al terminar cada respuesta:** durante la exploración el código cambia todo el tiempo, y pedir la ficha en cada pausa llevaría a mover el ancla sin releer. Al subir ya hay commits contra los que comparar.
+
+**Ante la duda, bloquean:** un archivo que falta o un error cuentan como no verificado. Es lo contrario del hook de leakage, que avisa después de editar.
+
 ## 2026-12-20 — Versiones del toolkit y copia fija por proyecto
 
 **Decisión:** el toolkit entero lleva una versión, y cada proyecto nuevo se queda con su copia, instalada desde un tag (`scripts/instalar_en_proyecto.py`).

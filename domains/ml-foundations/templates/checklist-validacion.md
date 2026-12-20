@@ -62,7 +62,7 @@ Marcar cada punto. Si un punto no aplica o no se cumple, dejarlo sin marcar y es
 - [ ] Regla de promoción con margen mínimo definida
 - [ ] Artefactos con tag inmutable
 - [ ] Documentación verificada contra el código
-- [ ] Ficha del modelo completa
+- [ ] Ficha del modelo completa y `check_model_card.py` en verde
 
 ## Excepciones
 

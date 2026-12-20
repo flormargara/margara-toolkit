@@ -15,6 +15,8 @@ Primera versión con número. El contenido es el que ya había; lo nuevo es cóm
 
 - `scripts/instalar_en_proyecto.py`: deja en un proyecto nuevo una copia de una versión, para usar con ai-mllc o ai-adlc.
 - `compose.py --checks-root`: elige la carpeta de los chequeos que nombran las golden rules.
+- `check_universe.py --hook`: bloquea el entrenamiento si el universo no está en verde.
+- `check_model_card.py`: verifica que la ficha se haya revisado contra el último código; como hook, bloquea el push.
 
 ### Al actualizar
 
