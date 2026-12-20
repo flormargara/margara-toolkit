@@ -18,7 +18,8 @@ estado, y después el enunciado en prosa. Un id y versión no se repiten entre d
 
 Al componer, cada `python3 <chequeo>.py` de una regla pasa a la ruta completa del
 chequeo en este toolkit: ai-mllc le entrega al agente solo el enunciado de cada regla,
-así que la ruta tiene que estar ahí.
+así que la ruta tiene que estar ahí. Con --checks-root, la ruta parte de esa carpeta: la usa
+scripts/instalar_en_proyecto.py para que las reglas corran la copia del proyecto.
 
 ai-mllc trata el catálogo como dato del proyecto y nunca lo pisa; este script tampoco,
 salvo con --force.
@@ -68,23 +69,25 @@ def sections(text: str) -> tuple[list[str], list[tuple[str, list[str]]]]:
     return preamble, out
 
 
-def check_path(script: str) -> str | None:
-    """Ruta del chequeo en el toolkit, con ~ si está bajo el home, o None si no existe."""
+def check_path(script: str, checks_root: str | None = None) -> str | None:
+    """Ruta del chequeo, o None si no existe: bajo checks_root, o en el toolkit (con ~ si está en el home)."""
     matches = sorted(DOMAINS.glob(f"*/checks/{script}"))
     if not matches:
         return None
     path = matches[0]
+    if checks_root:
+        return f"{checks_root.rstrip('/')}/{path.relative_to(DOMAINS).as_posix()}"
     try:
         return "~/" + path.relative_to(Path.home()).as_posix()
     except ValueError:
         return path.as_posix()
 
 
-def with_check_paths(line: str, problems: list[str], where: str) -> str:
+def with_check_paths(line: str, problems: list[str], where: str, checks_root: str | None = None) -> str:
     """Reemplaza `python3 <chequeo>.py` por la ruta completa, para que el agente lo encuentre."""
 
     def repl(match: re.Match) -> str:
-        path = check_path(match.group(1))
+        path = check_path(match.group(1), checks_root)
         if path is None:
             problems.append(f"{where}: nombra {match.group(1)}, que no existe en domains/*/checks/")
             return match.group(0)
@@ -137,6 +140,7 @@ def main() -> int:
     p.add_argument("--out", help="Archivo de salida, o '-' para la salida estándar")
     p.add_argument("--force", action="store_true", help="Sobrescribir --out si ya existe")
     p.add_argument("--check", action="store_true", help="Validar todos los catálogos y no escribir nada")
+    p.add_argument("--checks-root", help="Carpeta con los dominios que usa el proyecto (por defecto, la de este toolkit)")
     args = p.parse_args()
 
     available = {f.stem: f for f in sorted(CATALOGS.glob("*.md"))}
@@ -183,7 +187,7 @@ def main() -> int:
     for d, secs in bodies:
         for heading, body in secs:
             lines.append(f"## {heading}")
-            lines.extend(with_check_paths(line, path_problems, f"{d}: {heading}") for line in body)
+            lines.extend(with_check_paths(line, path_problems, f"{d}: {heading}", args.checks_root) for line in body)
             if lines[-1].strip():
                 lines.append("")
     if path_problems:
