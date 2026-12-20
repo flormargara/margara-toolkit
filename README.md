@@ -71,7 +71,7 @@ docs/           decisiones y su porqué
 | shared | `knowledge/agent-workflow.md` | Memoria del proyecto en archivos, criterios de cierre, revisión en dos niveles, diagnóstico con cadena de evidencia, cómo escribir skills, `AGENTS.md` para librerías, seguridad y revisión adversarial de skills |
 | toolkit | `scripts/diagramas_mllc.py` | Diagramas del ciclo de ai-mllc con las piezas del toolkit por etapa: PNG por variante (ML, crédito, fraude, cobranzas) en `docs/img/` y la página interactiva `docs/ciclo-mllc.html`, con las golden rules desplegables y los dominios que se prenden y apagan | Después de cambiar un catálogo de golden rules, un chequeo o una plantilla |
 | toolkit | `scripts/instalar_en_proyecto.py` | Copia una versión fija del toolkit en un proyecto nuevo con ai-mllc o ai-adlc; la actualiza y verifica que nadie la haya tocado | Al empezar un proyecto y al cambiar de versión |
-| toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento | En cualquier proyecto con agentes |
+| toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento |
 
 Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. `fraud` se apoya solo en `ml-foundations`. `agents` es independiente: usa solo `shared/`. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
 
