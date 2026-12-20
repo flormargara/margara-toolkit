@@ -13,7 +13,7 @@ ai-mllc (`~/projects/ai-mllc`, repo propio desde que el equipo que lo armó dej�
 Cada proyecto nuevo usa una copia fija de una versión del toolkit, así un cambio acá no le altera resultados. Desde la raíz del proyecto, con el entorno de Python que va a usar (para `galgo-mllc`, lo mismo con su carpeta):
 
 ```bash
-python3 ~/projects/margara-toolkit/scripts/instalar_en_proyecto.py . --para mllc --dominio credit-scoring
+python3 ~/projects/margara-toolkit/scripts/instalar_en_proyecto.py . --proceso mllc --dominio credit-scoring
 bash ~/projects/ai-mllc/adapters/claude/bootstrap.sh
 python3 ~/projects/margara-toolkit/scripts/instalar_en_proyecto.py . --vincular
 ```

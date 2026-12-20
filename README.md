@@ -96,8 +96,8 @@ Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/cl
 El toolkit entero tiene una versión (`VERSION`, tag `vX.Y.Z`) y sus cambios están en `CHANGELOG.md`, que dice cuándo sube cada número. Lo consumen ai-mllc (o `galgo-mllc`) y ai-adlc, y cada proyecto nuevo se queda con su copia de una versión:
 
 ```bash
-python3 scripts/instalar_en_proyecto.py <proyecto> --para mllc --dominio credit-scoring
-python3 scripts/instalar_en_proyecto.py <proyecto> --para adlc
+python3 scripts/instalar_en_proyecto.py <proyecto> --proceso mllc --dominio credit-scoring
+python3 scripts/instalar_en_proyecto.py <proyecto> --proceso adlc
 ```
 
 - **Con ai-mllc:** el orden con su bootstrap está en `adapters/mllc/README.md`.

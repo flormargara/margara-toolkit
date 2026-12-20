@@ -6,9 +6,9 @@ correr esto. El contenido sale del tag de git, no de los archivos de esta carpet
 importa qué rama esté abierta.
 
 Uso:
-  instalar_en_proyecto.py <proyecto> --para mllc --dominio credit-scoring
-  instalar_en_proyecto.py <proyecto> --para adlc
-  instalar_en_proyecto.py <proyecto> --para mllc adlc --dominio fraud --version 0.1.0
+  instalar_en_proyecto.py <proyecto> --proceso mllc --dominio credit-scoring
+  instalar_en_proyecto.py <proyecto> --proceso adlc
+  instalar_en_proyecto.py <proyecto> --proceso mllc adlc --dominio fraud --version 0.1.0
   instalar_en_proyecto.py <proyecto>                # actualiza a la última versión
   instalar_en_proyecto.py <proyecto> --verificar    # ¿la copia sigue igual a lo instalado?
 
@@ -133,10 +133,10 @@ def con_nombres_del_proyecto(texto: str, skills: list[str]) -> str:
     return texto
 
 
-def preparar(fuente: Path, obra: Path, version: str, para: list[str], dominio: str | None) -> None:
+def preparar(fuente: Path, obra: Path, version: str, proceso: list[str], dominio: str | None) -> None:
     """Arma en `obra` todo lo que va al proyecto, con las mismas rutas."""
     dominios, skills, reglas = [], [], []
-    for grupo in ([DOMINIOS[dominio]] if "mllc" in para else []) + ([AGENTES] if "adlc" in para else []):
+    for grupo in ([DOMINIOS[dominio]] if "mllc" in proceso else []) + ([AGENTES] if "adlc" in proceso else []):
         dominios += grupo[0]
         skills += grupo[1]
         reglas += grupo[2]
@@ -173,7 +173,7 @@ Este proyecto usa una copia fija de margara-toolkit, versión {version}, en `{BA
 - **No editar la copia.** Una corrección va en el toolkit y llega con una versión nueva.
 """, encoding="utf-8")
 
-    if "mllc" in para:
+    if "mllc" in proceso:
         r = subprocess.run([sys.executable, str(fuente / "adapters/mllc/compose.py"), *DOMINIOS[dominio][0],
                             "--checks-root", f"{BASE}/domains", "--out", str(obra / CATALOGO)],
                            capture_output=True, text=True)
@@ -234,7 +234,7 @@ def verificar(proyecto: Path, previo: dict) -> int:
         actual = huella(proyecto / rel)
         if actual != h:
             mal.append(f"{'falta' if actual is None else 'cambió'}: {rel}")
-    if "adlc" in previo["para"]:
+    if "adlc" in previo["proceso"]:
         if leer_json(proyecto / AJUSTES).get("env", {}).get("ADLC_CRITERIO") != CRITERIO:
             mal.append(f"falta ADLC_CRITERIO en {AJUSTES}")
     for m in mal:
@@ -245,8 +245,8 @@ def verificar(proyecto: Path, previo: dict) -> int:
 
 
 def vincular(proyecto: Path, previo: dict) -> int:
-    if "mllc" not in previo.get("para", []):
-        raise Problema("primero instalar el toolkit con --para mllc")
+    if "mllc" not in previo.get("proceso", []):
+        raise Problema("primero instalar el toolkit con --proceso mllc")
     datos = leer_json(proyecto / BINDINGS)
     etapas = datos.get("bindings")
     if not isinstance(etapas, dict) or not all(isinstance(e, dict) for e in etapas.values()):
@@ -269,14 +269,14 @@ def vincular(proyecto: Path, previo: dict) -> int:
 def instalar(proyecto: Path, args: argparse.Namespace, previo: dict) -> int:
     if not previo and (senales := uso_sin_version(proyecto)):
         raise Problema("este proyecto ya usa el toolkit sin versión fija; no se migra:\n  " + "\n  ".join(senales))
-    para = sorted(set(args.para or []) | set(previo.get("para", [])))
+    proceso = sorted(set(args.proceso or []) | set(previo.get("proceso", [])))
     dominio = args.dominio or previo.get("dominio")
-    if not para:
-        raise Problema("falta --para mllc o --para adlc")
-    if "mllc" in para and not dominio:
+    if not proceso:
+        raise Problema("falta --proceso mllc o --proceso adlc")
+    if "mllc" in proceso and not dominio:
         raise Problema(f"con mllc hace falta --dominio: {', '.join(DOMINIOS)}")
-    if "mllc" not in para and dominio:
-        raise Problema("--dominio solo se usa con --para mllc")
+    if "mllc" not in proceso and dominio:
+        raise Problema("--dominio solo se usa con --proceso mllc")
 
     tag = elegir_tag(args.version)
     version = tag.removeprefix("v")
@@ -284,13 +284,13 @@ def instalar(proyecto: Path, args: argparse.Namespace, previo: dict) -> int:
         fuente, obra = Path(tmp, "fuente"), Path(tmp, "obra")
         fuente.mkdir()
         extraer(tag, fuente)
-        preparar(fuente, obra, version, para, dominio)
+        preparar(fuente, obra, version, proceso, dominio)
         nuevos = {rel: huella(obra / rel) for rel in archivos(obra)}
         viejos = previo.get("archivos", {})
 
         # Todo lo que puede fallar se revisa antes de escribir.
         revisar_rutas(proyecto, sorted({*nuevos, *viejos, MANIFIESTO, AJUSTES}))
-        ajustes = con_criterio(leer_json(proyecto / AJUSTES)) if "adlc" in para else None
+        ajustes = con_criterio(leer_json(proyecto / AJUSTES)) if "adlc" in proceso else None
         ajenos = []
         for rel in sorted({*nuevos, *viejos}):
             actual = huella(proyecto / rel)
@@ -319,7 +319,7 @@ def instalar(proyecto: Path, args: argparse.Namespace, previo: dict) -> int:
     if ajustes is not None:
         (proyecto / AJUSTES).write_text(json.dumps(ajustes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     commit = git("rev-parse", f"{tag}^{{commit}}").decode().strip()
-    datos = {"version": version, "commit": commit, "para": para, "dominio": dominio, "archivos": nuevos}
+    datos = {"version": version, "commit": commit, "proceso": proceso, "dominio": dominio, "archivos": nuevos}
     (proyecto / MANIFIESTO).write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     antes = previo.get("version")
@@ -332,7 +332,7 @@ def instalar(proyecto: Path, args: argparse.Namespace, previo: dict) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("proyecto", help="Carpeta del proyecto")
-    p.add_argument("--para", nargs="+", choices=("mllc", "adlc"), help="Qué va a usar el proyecto")
+    p.add_argument("--proceso", nargs="+", choices=("mllc", "adlc"), help="Qué proceso usa el proyecto: mllc (modelos de ML), adlc (agentes) o los dos")
     p.add_argument("--dominio", choices=tuple(DOMINIOS), help="Dominio del modelo, con mllc")
     p.add_argument("--version", help="Versión a instalar (por defecto, la última)")
     p.add_argument("--pisar", action="store_true", help="Reemplazar archivos que cambió el proyecto")
