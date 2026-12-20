@@ -139,6 +139,47 @@ STAGE_INFO = {
 }
 
 
+# Piezas propias de ai-mllc (fuente: ~/projects/ai-mllc, adapters/claude/bindings.json y skills/)
+MLLC_STAGES = {
+    "discovery": {"token": "/mllc-discovery", "nuclear": "discover-initiative", "support": [], "cap": [],
+                  "nota": "Opcional y fuera del flujo: no escribe en .mllc/."},
+    "intake": {"token": "/mllc-intake", "nuclear": "frame-initiative", "support": [], "cap": ["frame-initiative"]},
+    "understand": {"token": "/mllc-understand", "nuclear": "data-explorer", "support": [],
+                   "cap": ["investigate-sources", "assess-feasibility"]},
+    "observe": {"token": "/mllc-observe", "nuclear": "training-universe-builder",
+                "support": ["data-explorer", "notebook-report"],
+                "cap": ["delimit-universe", "define-target", "design-validation"]},
+    "features": {"token": "/mllc-features", "nuclear": "feature-engineer",
+                 "support": ["feature-builder", "feature-constructor", "data-explorer", "feature-selection", "notebook-report"],
+                 "cap": ["harvest-features", "assess-reuse"]},
+    "dataset": {"token": "/mllc-dataset", "nuclear": "modeling-dataset-builder",
+                "support": ["data-explorer", "notebook-report"], "cap": ["assemble-dataset", "guard-integrity"]},
+    "model": {"token": "/mllc-model", "nuclear": "ml-modeling-lab", "support": ["feature-selection", "notebook-report"],
+              "cap": ["run-experiments", "evaluate-solution"]},
+    "deploy": {"token": "/mllc-deploy", "nuclear": "sagemaker-mlops-pipeline", "support": ["s3-persistence-explorer"],
+               "cap": ["desplegar"], "nota": "Etapa opcional, después de que model cierra con una solución."},
+    "monitor": {"token": None, "nuclear": None, "support": [], "cap": [],
+                "nota": "Queda fuera de ai-mllc: lo cubren los chequeos y el conocimiento del toolkit."},
+}
+
+MLLC_PIECES = [
+    ("Núcleo determinista", "mllc-core", "Posee el estado. CLI: initialize, inspect, compose-context, record-result, decide, evaluate-golden-rule, migrate, config."),
+    ("Journal y estado", ".mllc/", "Estado canónico de la iniciativa: resultados de etapa, decisiones y vigencia. Los resultados registrados son inmutables."),
+    ("Decisión humana", "cierre de etapa", "Ninguna etapa cierra sin que el Data Scientist acepte, acepte con condiciones, devuelva o descarte el resultado."),
+    ("Constitución base", "mllc-constitution.md", "Carta versionada de proceso y gobernanza. No se edita para adaptar cada iniciativa."),
+    ("Constitución local", "mllc-constitution-local.md", "Contexto y restricciones del proyecto: variables sensibles, fuentes excluidas, acceso a datos."),
+    ("Catálogo de golden rules", "mllc-golden-rules.md", "Datos del proyecto: id, versión, fuerza, etapa, mecanismo y estado. Lo genera compose.py desde este toolkit."),
+    ("Verificador de golden rule", "evaluate-golden-rule", "Registra cumple, no cumple, no aplica o evidencia insuficiente. Una regla bloqueante activa deja la etapa abierta."),
+    ("Bindings de skills", "mllc-bindings.json", "Qué skill es nuclear y cuáles son de soporte en cada etapa. Se cambian con /mllc-config."),
+    ("Router", "/mllc", "Recupera dónde está la iniciativa, qué está bloqueado y qué token invocar a continuación."),
+    ("Administración de configuración", "/mllc-config", "Muestra, valida y cambia bindings, catálogo y constitución local por conversación."),
+    ("Protocolo de operaciones", "mllc-operations", "Cómo la superficie habla con el núcleo a través del CLI y maneja un rechazo recuperable."),
+    ("Metacontrato de etapa", "mllc-metacontract", "Forma común de toda etapa: contrato, sobre de resultado, contexto armado y ciclo de trabajo."),
+    ("Panel de seguimiento", "mllc-ui", "Vista web de solo lectura del estado, las decisiones y los artefactos. Nunca conduce el flujo."),
+    ("Adaptadores", "bootstrap.sh", "Claude Code, Cursor, Kiro y Copilot: cada uno provisiona las mismas skills nucleares con su propio bootstrap."),
+]
+
+
 def parse_rules(key):
     text = (ROOT / "adapters/mllc/golden-rules" / f"{DOMAINS[key]['file']}.md").read_text(encoding="utf-8")
     rules = []
@@ -176,6 +217,7 @@ def interactive_data():
         "checks": CHECKS, "templates": TEMPLATES, "knowledge": KNOWLEDGE, "docTemplates": DOC_TEMPLATES,
         "rules": [r for k in DOMAINS for r in parse_rules(k)],
         "desc": readme_index(),
+        "mllc": {"stages": MLLC_STAGES, "pieces": [{"n": a, "id": b, "d": c} for a, b, c in MLLC_PIECES]},
     }
 
 
@@ -222,7 +264,13 @@ def build(slug, doms, skill, subtitle, compose_args, counts):
     pills_top = BOX_Y + BOX_H + 50
     panel_bottom = max(pills_top + n_pills * (PILL_H + PILL_GAP) + 20, BOX_Y + BOX_H + 120)
     bar_y = panel_bottom + 40
-    H = bar_y + 120
+    ml_y = bar_y + 76 + 44
+    n_sup = max(len(v["support"]) for v in MLLC_STAGES.values())
+    stage_h = 40 + 8 + max(n_sup, 1) * 24
+    pieces_y = ml_y + 34 + stage_h + 40
+    PIECE_COLS = 7
+    n_rows = -(-len(MLLC_PIECES) // PIECE_COLS)
+    H = pieces_y + 34 + n_rows * (PILL_H + PILL_GAP) + 50
 
     panel_parts, parts, svg = [], [], []
     total = sum(sum(counts[d].values()) for d in doms)
@@ -295,6 +343,23 @@ def build(slug, doms, skill, subtitle, compose_args, counts):
                  f'<span class="sep">|</span><span class="k">catálogo</span> '
                  f'<span class="mono">compose.py {esc(compose_args)}</span> → <b>{total} golden rules</b></div></div>')
 
+    # ai-mllc: comando y skills por etapa, y piezas transversales
+    parts.append(f'<div class="sect" style="left:{X0}px;top:{ml_y}px">ai-mllc en cada etapa: comando, skill de soporte</div>')
+    for sid, stage, title, sub in STAGES:
+        m = MLLC_STAGES[sid]
+        x = xs[sid]
+        tok = m["token"] or "fuera de ai-mllc"
+        sup = "".join(f'<div class="sup">{esc(n)}</div>' for n in m["support"])
+        parts.append(f'<div class="mlc" style="left:{x}px;top:{ml_y + 34}px;width:{BOX_W}px">'
+                     f'<div class="tok mono">{esc(tok)}</div>{sup}</div>')
+    parts.append(f'<div class="sect" style="left:{X0}px;top:{pieces_y}px">Piezas transversales de ai-mllc</div>')
+    pw = (W - 2 * X0 - (PIECE_COLS - 1) * PILL_GAP) / PIECE_COLS
+    for i, (n, ident, _d) in enumerate(MLLC_PIECES):
+        r, c = divmod(i, PIECE_COLS)
+        parts.append(f'<div class="pill tpl pc" style="left:{X0 + c * (pw + PILL_GAP)}px;'
+                     f'top:{pieces_y + 34 + r * (PILL_H + PILL_GAP)}px;width:{pw}px;height:{PILL_H}px">'
+                     f'{esc(n)} <span class="mono id">{esc(ident)}</span></div>')
+
     # Leyenda
     legend_dom = "".join(
         f'<div class="lrow"><span class="sw" style="border-color:{DOMAINS[d]["color"]}"></span>'
@@ -328,6 +393,12 @@ body{{margin:0;background:#0b0b0d;color:#eee;font-family:"Helvetica Neue",Helvet
 .box.doc{{border-radius:38px}}
 .pill{{position:absolute;background:#0b0b0d;border:2px solid;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:15px;white-space:nowrap}}
 .pill.tpl{{border-style:dotted;border-radius:8px;font-size:15px}}
+.sect{{position:absolute;font-size:20px;font-weight:700;color:#ccc;letter-spacing:.5px}}
+.mlc{{position:absolute;text-align:center}}
+.mlc .tok{{font-size:17px;color:#eee;border:2px solid #666;border-radius:8px;padding:6px 4px;margin-bottom:8px}}
+.mlc .sup{{font-size:15px;color:#9a9a9a;height:24px}}
+.pill.pc{{color:#ddd;border-color:#888;font-size:14px;gap:8px}}
+.pill.pc .id{{color:#999;font-size:12px}}
 .mono{{font-family:Menlo,Monaco,monospace}}
 .bar{{position:absolute;border:2.5px dashed #ccc;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;color:#ddd}}
 .bar .k{{color:#888;font-size:17px;text-transform:uppercase;letter-spacing:1px;margin-right:6px}}
