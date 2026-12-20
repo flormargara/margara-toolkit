@@ -2,6 +2,20 @@
 
 Registro breve de por qué el toolkit es como es. Una entrada por decisión, la más reciente arriba.
 
+## 2026-12-20 — Versiones del toolkit y copia fija por proyecto
+
+**Decisión:** el toolkit entero lleva una versión, y cada proyecto nuevo se queda con su copia, instalada desde un tag (`scripts/instalar_en_proyecto.py`).
+
+**Por qué:** los proyectos leían las skills y los chequeos de la carpeta del toolkit. Lo que veían dependía de la rama abierta, un experimento viejo podía no repetirse y las golden rules, que sí se copiaban, quedaban en otra versión que los chequeos.
+
+**Una sola versión, no una por herramienta:** los dominios se apilan y las reglas nombran chequeos, así que las piezas se prueban juntas. Las golden rules conservan además la suya, porque ai-mllc la usa para saber qué reevaluar.
+
+**Copia, no paquete:** los chequeos usan solo la biblioteca estándar y el agente tiene que leer también el conocimiento. Es lo mismo que hace ai-adlc con su motor. El costo es que una corrección no llega sola a cada proyecto.
+
+**Sufijo `-proyecto`:** entre dos skills con el mismo nombre, Claude Code prefiere la global. Sin el sufijo, la copia fija quedaría tapada.
+
+**Los proyectos en curso no se migran:** el script se niega a instalar en ellos, para no cambiarles el criterio a mitad de camino.
+
 ## 2026-12-09 — Diseño y despliegue de agentes
 
 **Decisión:** escribir las etapas `design` (`03-diseno.md`) y `deploy` (`04-despliegue.md`) de agentes, con una plantilla cada una.

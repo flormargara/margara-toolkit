@@ -70,6 +70,7 @@ docs/           decisiones y su porqué
 | agents | `adapters/claude/rules/agents-guardrails.md`, `adapters/cursor/rules/agents.mdc` | Reglas de agentes para dejar en el proyecto, en Claude Code y en Cursor | En cualquier proyecto con agentes o llamadas a un LLM |
 | shared | `knowledge/agent-workflow.md` | Memoria del proyecto en archivos, criterios de cierre, revisión en dos niveles, diagnóstico con cadena de evidencia, cómo escribir skills, `AGENTS.md` para librerías, seguridad y revisión adversarial de skills |
 | toolkit | `scripts/diagramas_mllc.py` | Diagramas del ciclo de ai-mllc con las piezas del toolkit por etapa: PNG por variante (ML, crédito, fraude, cobranzas) en `docs/img/` y la página interactiva `docs/ciclo-mllc.html`, con las golden rules desplegables y los dominios que se prenden y apagan | Después de cambiar un catálogo de golden rules, un chequeo o una plantilla |
+| toolkit | `scripts/instalar_en_proyecto.py` | Copia una versión fija del toolkit en un proyecto nuevo con ai-mllc o ai-adlc; la actualiza y verifica que nadie la haya tocado | Al empezar un proyecto y al cambiar de versión |
 | toolkit | `scripts/lint_skills.py` | Catálogo de skills (frontmatter, enlaces) y referencias entre archivos: rutas que no existen y rutas absolutas | Antes de commitear cambios en skills o conocimiento | En cualquier proyecto con agentes |
 
 Los dominios se apilan: `credit-scoring` se apoya en `ml-foundations`, y `collections` en ambos. `fraud` se apoya solo en `ml-foundations`. `agents` es independiente: usa solo `shared/`. Cada archivo de un dominio específico empieza diciendo qué archivo general aplica.
@@ -86,7 +87,28 @@ Skills en `adapters/claude/skills/`: `ml-practices`, `credit-scoring-ml`, `colle
 - Desde ahí, enlaza cada skill en la carpeta de cada herramienta que lo necesita (hoy `~/.claude/skills/`). Agregar otra herramienta es agregar una línea en `TOOL_DIRS`.
 - Nunca pisa carpetas reales. `./scripts/install.sh --uninstall` quita solo los enlaces que apuntan a este repo.
 
+Estas skills globales siguen a la carpeta del toolkit: sirven para explorar y para los proyectos anteriores a la versión 0.1.0. Un proyecto nuevo usa una copia fija (ver "Versiones").
+
 Los hooks no se instalan solos: copiar el bloque que corresponda de `adapters/claude/settings.example.json` (o `settings.fraud.example.json`, en fraude) al `settings.json` del proyecto donde se quieran.
+
+## Versiones
+
+El toolkit entero tiene una versión (`VERSION`, tag `vX.Y.Z`) y sus cambios están en `CHANGELOG.md`, que dice cuándo sube cada número. Lo consumen ai-mllc (o `galgo-mllc`) y ai-adlc, y cada proyecto nuevo se queda con su copia de una versión:
+
+```bash
+python3 scripts/instalar_en_proyecto.py <proyecto> --para mllc --dominio credit-scoring
+python3 scripts/instalar_en_proyecto.py <proyecto> --para adlc
+```
+
+- **Con ai-mllc:** el orden con su bootstrap está en `adapters/mllc/README.md`.
+- **Con ai-adlc:** se corre antes o después de su `instalar.py`. Deja `ADLC_CRITERIO` en `.claude/settings.json`, que vale dentro de Claude Code; para correr el motor desde otra terminal hay que exportarla, o usa la skill global.
+- **Qué commitear:** todo lo que deja en `.claude/`. Así el proyecto anda en otra máquina y en CI.
+- **Actualizar:** leer `CHANGELOG.md`, y en una rama del proyecto volver a correr el script (con `--version X.Y.Z` para una en particular) y los chequeos. Si el proyecto editó algo de lo instalado, por ejemplo una golden rule, lo lista y no escribe nada hasta que se use `--pisar`; después hay que rehacer esas ediciones.
+- **Verificar:** `--verificar` dice qué versión tiene el proyecto y si alguien tocó la copia.
+- **Hooks:** en un proyecto con copia, la ruta del ejemplo pasa a ser `$CLAUDE_PROJECT_DIR/.claude/margara-toolkit/domains/...`.
+- **Proyectos anteriores:** no se migran, y el script no instala en ellos. Siguen leyendo `~/projects/margara-toolkit`, así que esa carpeta no se mueve.
+
+Para publicar una versión: subir `VERSION`, escribir su entrada en `CHANGELOG.md`, mergear y poner el tag `vX.Y.Z` sobre `main`.
 
 ## Tests
 

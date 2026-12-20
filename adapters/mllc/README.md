@@ -8,7 +8,27 @@ ai-mllc (`~/projects/ai-mllc`, repo propio desde que el equipo que lo armó dej�
 | Qué es una buena práctica, con qué fuerza aplica y cómo se verifica | Este toolkit, a través del catálogo |
 | Contexto y restricciones del proyecto | La constitución local del proyecto |
 
-## Uso en un proyecto, de punta a punta
+## Proyecto nuevo
+
+Cada proyecto nuevo usa una copia fija de una versión del toolkit, así un cambio acá no le altera resultados. Desde la raíz del proyecto, con el entorno de Python que va a usar (para `galgo-mllc`, lo mismo con su carpeta):
+
+```bash
+python3 ~/projects/margara-toolkit/scripts/instalar_en_proyecto.py . --para mllc --dominio credit-scoring
+bash ~/projects/ai-mllc/adapters/claude/bootstrap.sh
+python3 ~/projects/margara-toolkit/scripts/instalar_en_proyecto.py . --vincular
+```
+
+- El orden importa: el bootstrap respeta el catálogo que encuentra, y `--vincular` necesita los bindings que el bootstrap crea.
+- `--dominio` es `ml-foundations`, `credit-scoring`, `collections` o `fraud`; trae también los dominios en los que se apoya.
+- Las skills quedan con el sufijo `-proyecto`, porque Claude Code prefiere la global cuando dos se llaman igual.
+- Las golden rules nombran los chequeos de la copia, en `.claude/margara-toolkit/domains/`.
+- Después, seguir desde el paso 1 de la sección siguiente. El paso 3 ya lo hizo `--vincular`.
+
+Para actualizar, verificar la copia o usarla con ai-adlc, ver "Versiones" en el `README.md` de la raíz.
+
+## Proyectos anteriores a la versión 0.1.0
+
+Leen el toolkit en vivo desde `~/projects/margara-toolkit` y siguen así: no se migran. Esta sección y las que siguen describen ese armado a mano.
 
 Una sola vez por proyecto, desde su raíz (ejemplo de crédito; para cobranzas, sumar `collections` al compose y usar `collections-ml`; para fraude, componer `ml-foundations fraud` y usar `fraud-ml`):
 
